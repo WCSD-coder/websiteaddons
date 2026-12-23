@@ -233,6 +233,14 @@
   .q-result.missed { color: var(--red); }
   .btn-reread { background: #fff; color: var(--blue); border: 1px solid var(--blue); font-size: 13px; padding: 6px 12px; margin: 8px 6px 0 0; text-align: left; }
   .reread-list { border-left: 5px solid var(--gold); background: var(--gold-light); border-radius: 5px; padding: 12px 15px; margin: 0 0 14px; font-size: 14px; }
+  .video-box { border: 1px solid var(--border); border-radius: 5px; padding: 12px 15px; margin-top: 14px; font-size: 14px; }
+  .video-box h3 { color: var(--navy); font-size: 15.5px; margin: 0 0 6px; }
+  .video-box p { margin: 0 0 10px; }
+  .video-box p:last-child { margin-bottom: 0; }
+  .video-box a { color: var(--blue); font-weight: 700; }
+  .video-frame { aspect-ratio: 16 / 9; background: #000; margin: 0 0 6px; }
+  .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
   .resources { border: 1px solid var(--border); border-radius: 5px; padding: 12px 15px; margin-top: 14px; font-size: 14px; }
   .resources h3 { color: var(--navy); font-size: 15.5px; margin: 0 0 6px; }
   .resources p { margin: 0; }
@@ -284,6 +292,7 @@
    questions). Nothing else in the app needs to change.
    Each question's "reread" is the id of the part of contentHtml or
    calloutHtml that answers it. Missed questions send students there.
+   "videoHtml" (optional) is a video shown after the reading.
    "resources" (optional) lists outside materials the topic links to.
    Parts that are not headings also need a data-label to name them.
    ========================================================================= */
@@ -394,6 +403,19 @@ const SECTIONS = [
       <div class="callout gold">
         <span class="co-label">IMPORTANT</span>
         Trust your instincts and report early. For confidential support, RAINN's National Sexual Assault Hotline is available 24/7 at 800.656.HOPE (4673), by chat at RAINN.org/hotline, or by texting "HOPE" to 64673.
+      </div>
+    `,
+    videoHtml: `
+      <div class="video-box">
+        <h3>Watch: Alex's Story (2 minutes, 35 seconds)</h3>
+        <p><strong>Before you watch:</strong> an actor plays a high school student who experienced inappropriate behavior by an adult. The video is set around a school, but the warning signs can show up at any job site.</p>
+        <p><strong>You are in control.</strong> You can pause, stop, or skip this video. Skipping it won't affect your quiz or certificate. If it brings something up for you, talk with a trusted adult, such as a parent, school counselor, or your WCSD internship instructor.</p>
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/6zlHvTXXPpQ?rel=0" title="Alex's Story, from Protect Our Students" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <p class="stat-caption">From the North Carolina Center for Safer Schools. Video not loading? <a href="https://www.youtube.com/watch?v=6zlHvTXXPpQ" target="_blank" rel="noopener">Watch it on YouTube</a> (opens in a new tab).</p>
+        <p><strong>Need to talk now?</strong> RAINN's hotline is free, confidential, and open 24/7: call <a href="tel:+18006564673">800-656-4673</a>, text HOPE to 64673, or chat at <a href="https://rainn.org/hotline" target="_blank" rel="noopener">rainn.org/hotline</a>. In an emergency, call 911.</p>
+        <p><strong>Think about it:</strong> What could this look like with a supervisor at your internship? Name one warning sign you would watch for and one person you would tell.</p>
       </div>
     `,
     resources: [
@@ -764,6 +786,7 @@ function renderContent() {
         <p class="attribution">${esc(sec.attribution)}</p>
         <div class="content-body">${sec.contentHtml}</div>
         ${sec.calloutHtml}
+        ${sec.videoHtml || ""}
         ${resourcesHtml(sec)}
         <div class="btn-row">
           <button class="btn-secondary" onclick="backToLanding()">&larr; Back to topics</button>
@@ -808,6 +831,7 @@ function renderReview() {
         <p class="attribution">${esc(sec.attribution)}</p>
         <div class="content-body">${sec.contentHtml}</div>
         ${sec.calloutHtml}
+        ${sec.videoHtml || ""}
         ${resourcesHtml(sec)}
         <div class="btn-row">
           <button class="btn-secondary" onclick="backToLanding()">&larr; Back to topics</button>
