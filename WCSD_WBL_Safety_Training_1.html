@@ -233,13 +233,20 @@
   .q-result.missed { color: var(--red); }
   .btn-reread { background: #fff; color: var(--blue); border: 1px solid var(--blue); font-size: 13px; padding: 6px 12px; margin: 8px 6px 0 0; text-align: left; }
   .reread-list { border-left: 5px solid var(--gold); background: var(--gold-light); border-radius: 5px; padding: 12px 15px; margin: 0 0 14px; font-size: 14px; }
-  .video-box { border: 1px solid var(--border); border-radius: 5px; padding: 12px 15px; margin-top: 14px; font-size: 14px; }
-  .video-box h3 { color: var(--navy); font-size: 15.5px; margin: 0 0 6px; }
-  .video-box p { margin: 0 0 10px; }
-  .video-box p:last-child { margin-bottom: 0; }
-  .video-box a { color: var(--blue); font-weight: 700; }
-  .video-frame { aspect-ratio: 16 / 9; background: #000; margin: 0 0 6px; }
-  .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .scenario { border: 2px solid var(--blue); border-radius: 7px; padding: 16px 18px; margin-top: 16px; font-size: 14.5px; }
+  .scenario h3 { color: var(--navy); font-size: 17px; margin: 0 0 4px; }
+  .scenario p { margin: 0 0 10px; }
+  .scenario a { color: var(--blue); font-weight: 700; }
+  .sc-step { font-size: 12px; font-weight: 700; color: var(--gray); margin: 0 0 8px; }
+  .sc-story { background: var(--light-blue); border-radius: 6px; padding: 12px 14px; }
+  .sc-choice { display: block; width: 100%; text-align: left; background: #fff; color: #202730; border: 1px solid var(--border); font-size: 14px; font-weight: 400; padding: 10px 13px; margin-bottom: 7px; }
+  .sc-choice.picked { border: 2px solid var(--blue); font-weight: 700; }
+  .sc-feedback { border-left: 5px solid var(--gold); background: var(--gold-light); border-radius: 5px; padding: 12px 14px; margin: 10px 0; }
+  .sc-feedback.best { border-left-color: var(--green); background: var(--green-light); }
+  .sc-feedback p:last-child { margin-bottom: 0; }
+  .sc-feedback:focus, .sc-story:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .sc-support { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 10px; font-size: 13px; }
+  .sc-support p { margin: 0; }
 
   .resources { border: 1px solid var(--border); border-radius: 5px; padding: 12px 15px; margin-top: 14px; font-size: 14px; }
   .resources h3 { color: var(--navy); font-size: 15.5px; margin: 0 0 6px; }
@@ -292,7 +299,7 @@
    questions). Nothing else in the app needs to change.
    Each question's "reread" is the id of the part of contentHtml or
    calloutHtml that answers it. Missed questions send students there.
-   "videoHtml" (optional) is a video shown after the reading.
+   "scenario" (optional) is a step-by-step practice story shown after the reading.
    "resources" (optional) lists outside materials the topic links to.
    Parts that are not headings also need a data-label to name them.
    ========================================================================= */
@@ -405,19 +412,59 @@ const SECTIONS = [
         Trust your instincts and report early. For confidential support, RAINN's National Sexual Assault Hotline is available 24/7 at 800.656.HOPE (4673), by chat at RAINN.org/hotline, or by texting "HOPE" to 64673.
       </div>
     `,
-    videoHtml: `
-      <div class="video-box">
-        <h3>Watch: Alex's Story (2 minutes, 35 seconds)</h3>
-        <p><strong>Before you watch:</strong> an actor plays a high school student who experienced inappropriate behavior by an adult. The video is set around a school, but the warning signs can show up at any job site.</p>
-        <p><strong>You are in control.</strong> You can pause, stop, or skip this video. Skipping it won't affect your quiz or certificate. If it brings something up for you, talk with a trusted adult, such as a parent, school counselor, or your WCSD internship instructor.</p>
-        <div class="video-frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/6zlHvTXXPpQ?rel=0" title="Alex's Story, from Protect Our Students" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        </div>
-        <p class="stat-caption">From the North Carolina Center for Safer Schools. Video not loading? <a href="https://www.youtube.com/watch?v=6zlHvTXXPpQ" target="_blank" rel="noopener">Watch it on YouTube</a> (opens in a new tab).</p>
-        <p><strong>Need to talk now?</strong> RAINN's hotline is free, confidential, and open 24/7: call <a href="tel:+18006564673">800-656-4673</a>, text HOPE to 64673, or chat at <a href="https://rainn.org/hotline" target="_blank" rel="noopener">rainn.org/hotline</a>. In an emergency, call 911.</p>
-        <p><strong>Think about it:</strong> What could this look like with a supervisor at your internship? Name one warning sign you would watch for and one person you would tell.</p>
-      </div>
-    `,
+    scenario: {
+      title: "Practice: A New Internship",
+      minutes: "About 4 minutes",
+      intro: "You just started an internship you really wanted. Your supervisor, Dana, is friendly and well liked. At each step, choose what you would do. This story is made up, nothing graphic happens, and there is no score.",
+      steps: [
+        {
+          when: "Week 2",
+          story: "Dana says you are the most mature intern the company has ever had. The next day, Dana gives you wireless earbuds and says, \"The other interns didn't get any, so don't mention it.\"",
+          choices: [
+            { text: "Thank Dana and keep the gift quiet. It seems rude to say anything.", best: false, feedback: "Many people would do this, and wanting to be polite is normal. The part to notice is being asked to hide it. A gift that is okay doesn't have to be a secret." },
+            { text: "Mention the gift to a parent or your internship instructor.", best: true, feedback: "Good call. You aren't accusing anyone. You are just making sure another adult knows, and that is hard for someone with bad intentions to work around." },
+            { text: "Decide Dana must be dangerous and stop going to work.", best: false, feedback: "One gift doesn't prove anything, and you don't have to figure out what Dana intends. You also shouldn't have to give up your internship. Tell a trusted adult and let them help." }
+          ],
+          sign: "Special treatment",
+          signNote: "Gifts, favors, or praise that others don't get, especially with a request to keep quiet."
+        },
+        {
+          when: "Week 3",
+          story: "Dana starts texting you at night. At first it's about your schedule. Then it's, \"You're so easy to talk to. Delete these, okay? People here wouldn't get our friendship.\"",
+          choices: [
+            { text: "Save the messages and show them to your instructor or another trusted adult.", best: true, feedback: "Yes. Being asked to delete messages is a strong reason to keep them. Write down dates and what was said too. You don't need more proof before you tell someone." },
+            { text: "Delete them, but stop answering at night.", best: false, feedback: "Not answering is a fair boundary. But deleting the messages removes a record that could help you, and nobody else knows what is going on yet." },
+            { text: "Keep chatting. Dana hasn't said anything bad.", best: false, feedback: "Grooming often feels friendly at first. That is how it works. The warning sign here isn't one bad word. It's the private messages and the secrecy." }
+          ],
+          sign: "Secrecy",
+          signNote: "Private messages, asking you to delete things, or asking you to hide the relationship."
+        },
+        {
+          when: "Week 5",
+          story: "Dana changes your schedule so the two of you close alone, then offers to drive you home. \"Don't bring your instructor into this. I'm the one who really looks out for you.\"",
+          choices: [
+            { text: "Accept the ride. Dana fills out your evaluation, and you don't want a bad one.", best: false, feedback: "That pressure is real, and Dana has power over you here. That is exactly why it isn't your fault, and why your instructor needs to know. Your instructor can help protect your placement." },
+            { text: "Say no to the ride and handle it by yourself.", best: false, feedback: "Saying no is a strong choice if you feel safe doing it. You also don't have to handle this alone. Dana is trying to cut you off from the people who can help, so reach out to one of them." },
+            { text: "Get home another way and contact your instructor that day.", best: true, feedback: "Great choice. You got yourself somewhere safe and brought in someone who can act. If you ever feel in danger, leave and call 911." }
+          ],
+          sign: "Isolating and role creep",
+          signNote: "Finding ways to be alone with you, pushing other adults out, and acting far outside a supervisor's role."
+        },
+        {
+          when: "Week 6",
+          story: "Dana comments on how you look and puts a hand on your shoulder. You step back. Dana does it again and says, \"Relax. After everything I've done for you?\"",
+          choices: [
+            { text: "Leave the area, then tell your instructor, a parent, or another trusted adult right away.", best: true, feedback: "Yes. You don't owe anyone access to you because they were nice. Get away, tell someone, and write down what happened. If the first person doesn't help, tell another." },
+            { text: "Wait to see if it happens again so you can be sure.", best: false, feedback: "It's common to doubt yourself. But you already stepped back, and Dana ignored it. You don't need to be certain, and you don't need to investigate. That is the job of the people you tell." },
+            { text: "Feel like you caused this by accepting the gift, and say nothing.", best: false, feedback: "Many people feel this way, and it's what the guilt trip is meant to do. The adult is responsible, no matter what you accepted or how long you waited. It is never too late to tell someone." }
+          ],
+          sign: "Ignoring boundaries",
+          signNote: "Unwanted touch, comments about your body, or guilt when you say no."
+        }
+      ],
+      wrapUp: "Nothing here looked like an emergency at first. The pattern is what matters, and you could have told someone at any step. If something like this has happened to you, it is not your fault, whatever choices you made.",
+      think: "Who is one person at your internship and one person outside it that you would tell?"
+    },
     resources: [
       { verb: "Read", title: "Get the Facts About Grooming", source: "RAINN", url: "https://rainn.org/get-the-facts-about-sexual-violence/get-the-facts-about-grooming/",
         note: "This article talks about sexual abuse. If any of it is hard to read, you can stop and talk with a trusted adult or use the hotline above." }
@@ -562,6 +609,7 @@ const state = {
   activeQuiz: null,
   answers: null,
   lastScore: null,
+  scenario: { step: -1, choice: null }, // -1 is the intro; past the last step is the wrap-up
   missed: null // { sectionIndex, parts } from the latest failed try
 };
 
@@ -753,6 +801,7 @@ function requireName() {
 
 function startSection(index) {
   if (!requireName()) return;
+  state.scenario = { step: -1, choice: null };
   state.activeSectionIndex = index;
   state.screen = "content";
   render();
@@ -760,6 +809,7 @@ function startSection(index) {
 
 function reviewSection(index) {
   if (!requireName()) return;
+  state.scenario = { step: -1, choice: null };
   state.activeSectionIndex = index;
   state.screen = "review";
   render();
@@ -786,7 +836,7 @@ function renderContent() {
         <p class="attribution">${esc(sec.attribution)}</p>
         <div class="content-body">${sec.contentHtml}</div>
         ${sec.calloutHtml}
-        ${sec.videoHtml || ""}
+        ${sec.scenario ? `<div class="scenario" id="scenarioBox">${scenarioHtml(sec.scenario)}</div>` : ""}
         ${resourcesHtml(sec)}
         <div class="btn-row">
           <button class="btn-secondary" onclick="backToLanding()">&larr; Back to topics</button>
@@ -831,7 +881,7 @@ function renderReview() {
         <p class="attribution">${esc(sec.attribution)}</p>
         <div class="content-body">${sec.contentHtml}</div>
         ${sec.calloutHtml}
-        ${sec.videoHtml || ""}
+        ${sec.scenario ? `<div class="scenario" id="scenarioBox">${scenarioHtml(sec.scenario)}</div>` : ""}
         ${resourcesHtml(sec)}
         <div class="btn-row">
           <button class="btn-secondary" onclick="backToLanding()">&larr; Back to topics</button>
@@ -840,6 +890,74 @@ function renderReview() {
       </div>
     </div>
   `;
+}
+
+/* Practice scenario: students pick a response at each step and get feedback.
+   Nothing is scored or saved, and it can be skipped. */
+function scenarioHtml(sc) {
+  const { step, choice } = state.scenario;
+  const support = `
+    <div class="sc-support">
+      <p><strong>You can stop or skip this at any time.</strong> It won't affect your quiz or certificate. To talk with someone, go to a parent, a school counselor, or your WCSD internship instructor. RAINN's hotline is free, confidential, and open 24/7: call <a href="tel:+18006564673">800-656-4673</a> or text HOPE to 64673. In an emergency, call 911.</p>
+    </div>`;
+
+  if (step < 0) {
+    return `
+      <h3>${esc(sc.title)}</h3>
+      <p class="sc-step">${esc(sc.minutes)}</p>
+      <p>${esc(sc.intro)}</p>
+      <button class="btn-primary" onclick="scenarioGo(0)">Start the story</button>
+      ${support}`;
+  }
+
+  if (step >= sc.steps.length) {
+    return `
+      <h3>What You Just Saw</h3>
+      <div class="sc-story" tabindex="-1">
+        <ul style="margin:0; padding-left:20px;">
+          ${sc.steps.map(st => `<li><strong>${esc(st.sign)}</strong> (${esc(st.when)}): ${esc(st.signNote)}</li>`).join("")}
+        </ul>
+      </div>
+      <p style="margin-top:10px;">${esc(sc.wrapUp)}</p>
+      <p><strong>Think about it:</strong> ${esc(sc.think)}</p>
+      <button class="btn-secondary" onclick="scenarioGo(0)">Go through it again</button>
+      ${support}`;
+  }
+
+  const st = sc.steps[step];
+  const picked = choice === null ? null : st.choices[choice];
+  return `
+    <h3>${esc(sc.title)}</h3>
+    <p class="sc-step">Step ${step + 1} of ${sc.steps.length} &middot; ${esc(st.when)}</p>
+    <p class="sc-story" tabindex="-1">${esc(st.story)}</p>
+    <p><strong>What would you do?</strong></p>
+    ${st.choices.map((c, i) => `<button class="sc-choice ${i === choice ? "picked" : ""}" aria-pressed="${i === choice}" onclick="scenarioPick(${i})">${esc(c.text)}</button>`).join("")}
+    ${picked ? `
+      <div class="sc-feedback ${picked.best ? "best" : ""}" tabindex="-1">
+        <p>${esc(picked.feedback)}</p>
+        <p><strong>Warning sign: ${esc(st.sign)}.</strong> ${esc(st.signNote)}</p>
+      </div>
+      <p>You can pick another answer to see what it leads to.</p>
+      <button class="btn-primary" onclick="scenarioGo(${step + 1})">${step + 1 < sc.steps.length ? "See what happens next" : "Finish the story"}</button>` : ""}
+    ${support}`;
+}
+
+function updateScenario(focusSelector) {
+  const box = document.getElementById("scenarioBox");
+  box.innerHTML = scenarioHtml(SECTIONS[state.activeSectionIndex].scenario);
+  const el = box.querySelector(focusSelector);
+  if (el) el.focus({ preventScroll: true });
+}
+
+function scenarioGo(step) {
+  state.scenario = { step, choice: null };
+  updateScenario(".sc-story");
+  document.getElementById("scenarioBox").scrollIntoView({ block: "start" });
+}
+
+function scenarioPick(choice) {
+  state.scenario.choice = choice;
+  updateScenario(".sc-feedback");
 }
 
 function resourcesHtml(sec) {
