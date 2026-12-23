@@ -248,10 +248,11 @@
   .sc-support { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 10px; font-size: 13px; }
   .sc-support p { margin: 0; }
 
-  .resources { border: 1px solid var(--border); border-radius: 5px; padding: 12px 15px; margin-top: 14px; font-size: 14px; }
-  .resources h3 { color: var(--navy); font-size: 15.5px; margin: 0 0 6px; }
-  .resources p { margin: 0; }
-  .resources a { color: var(--blue); font-weight: 700; }
+  .bound { border-left: 5px solid; border-radius: 5px; padding: 11px 15px; margin: 0 0 9px; }
+  .bound ul { margin: 4px 0 0; }
+  .bound.ok { border-color: var(--green); background: var(--green-light); }
+  .bound.line { border-color: var(--gold); background: var(--gold-light); }
+  .bound.report { border-color: var(--red); background: #fdecea; }
 
   .reread { box-shadow: 0 0 0 5px var(--gold-light); background: var(--gold-light); }
   .reread:focus { outline: 2px solid var(--gold); outline-offset: 5px; }
@@ -300,7 +301,6 @@
    Each question's "reread" is the id of the part of contentHtml or
    calloutHtml that answers it. Missed questions send students there.
    "scenario" (optional) is a step-by-step practice story shown after the reading.
-   "resources" (optional) lists outside materials the topic links to.
    Parts that are not headings also need a data-label to name them.
    ========================================================================= */
 const SECTIONS = [
@@ -308,26 +308,106 @@ const SECTIONS = [
     id: "rights",
     name: "Your Worker Rights",
     subtitle: "The five basic rights every young worker has on the job",
-    attribution: "Adapted from materials published by the U.S. Equal Employment Opportunity Commission (EEOC)",
+    attribution: "Based on guidance for young workers from the U.S. Equal Employment Opportunity Commission (EEOC)",
     contentHtml: `
       <p id="rights-intro" data-label="Opening paragraph">The laws enforced by the U.S. Equal Employment Opportunity Commission (EEOC) give you five basic rights at work. These rights apply whether you're full-time, part-time, seasonal, or temporary, and regardless of your citizenship or work authorization status. Nearly every employer with at least 15 employees, along with most unions and employment agencies, is covered.</p>
       <h3 id="rights-discrimination">1. Work Free of Discrimination</h3>
-      <p>Your employer cannot make job decisions &mdash; including hiring, firing, promotions, training, wages, or benefits &mdash; because of your race, color, religion, sex (including pregnancy, sexual orientation, and transgender status), national origin, disability, genetic information, or age (if you're 40 or older).</p>
+      <p>Your employer cannot make job decisions (including hiring, firing, promotions, training, wages, or benefits) because of your race, color, religion, sex (including pregnancy, sexual orientation, and transgender status), national origin, disability, genetic information, or age (if you're 40 or older).</p>
       <h3 id="rights-harassment">2. Work Free of Harassment</h3>
-      <p>You have the right to work in an environment free of harassment based on those same characteristics &mdash; race, color, religion, sex, national origin, disability, age 40+, or genetic information.</p>
+      <p>You have the right to work in an environment free of harassment based on those same characteristics: race, color, religion, sex, national origin, disability, age 40+, or genetic information.</p>
       <h3 id="rights-retaliation">3. Complain Without Punishment</h3>
-      <p>You have the right to report discrimination you believe is illegal without your employer retaliating against you. Your employer cannot punish you, treat you differently, or harass you for reporting discrimination or helping someone else report it &mdash; even if the complaint turns out not to involve illegal conduct. This is your right to be protected from retaliation.</p>
+      <p>You have the right to report discrimination you believe is illegal without your employer retaliating against you. Your employer cannot punish you, treat you differently, or harass you for reporting discrimination or helping someone else report it, even if the complaint turns out not to involve illegal conduct. This is your right to be protected from retaliation.</p>
       <h3 id="rights-changes">4. Request Reasonable Workplace Changes</h3>
       <p>You can request reasonable changes to your workplace because of your religious beliefs, a medical condition, or pregnancy, childbirth, or related medical conditions. Your employer doesn't have to grant every request, but should carefully consider each one and whether it would be possible.</p>
       <h3 id="rights-medical">5. Keep Your Medical Information Private</h3>
-      <p>The law strictly limits what an employer can ask you about your health. You have the right to keep any genetic or medical information you share with your employer private. In general, your employer should not discuss it with others &mdash; there are only very limited exceptions.</p>
+      <p>The law strictly limits what an employer can ask you about your health. You have the right to keep any genetic or medical information you share with your employer private. In general, your employer should not discuss it with others. There are only very limited exceptions.</p>
     `,
     calloutHtml: `
       <div class="callout blue" id="rights-remember" data-label="Remember box">
         <span class="co-label">REMEMBER</span>
-        You may have additional rights under other federal, state, or local laws, or your employer's own policies &mdash; for example, minimum wage and workplace safety protections. State and local laws may offer broader protection than federal law, especially at smaller employers. If you have questions, ask your employer for a copy of their policies or call the EEOC at 1-800-669-4000.
+        You may have additional rights under other federal, state, or local laws, or your employer's own policies, such as minimum wage and workplace safety protections. State and local laws may offer broader protection than federal law, especially at smaller employers. If you have questions, ask your employer for a copy of their policies or call the EEOC at 1-800-669-4000. If your internship is unpaid, some of these laws may apply differently. Tell your WCSD internship instructor about any unfair treatment, paid or not.
       </div>
     `,
+    scenario: {
+      "title": "Practice: Asking for What You Need",
+      "minutes": "About 3 minutes",
+      "label": "Your right",
+      "intro": "You're a few weeks into an internship. At each step, choose what you would do. This story is made up, and there is no score.",
+      "steps": [
+        {
+          "when": "Monday",
+          "story": "You have a medical appointment every other Thursday, and it overlaps with your shift.",
+          "sign": "Asking for a reasonable change",
+          "signNote": "You can ask for a change because of a medical condition or your religious beliefs. Your employer doesn't have to say yes, but should consider it carefully.",
+          "choices": [
+            {
+              "text": "Skip the appointments so you don't cause trouble.",
+              "best": false,
+              "feedback": "Wanting to make a good impression makes sense. But your health matters, and asking for a schedule change is a normal request, not trouble."
+            },
+            {
+              "text": "Ask your supervisor if you can switch Thursdays for another day.",
+              "best": true,
+              "feedback": "Good choice. Asking early and offering another day makes it easier to say yes. If you're nervous, your instructor can help you plan what to say."
+            },
+            {
+              "text": "Miss the shifts and explain later.",
+              "best": false,
+              "feedback": "Your team would be counting on you without knowing why. Asking ahead protects both your health and your reputation."
+            }
+          ]
+        },
+        {
+          "when": "Tuesday",
+          "story": "Your supervisor says, \"Sure, but what's the appointment for?\" Three coworkers are listening.",
+          "sign": "Keeping medical information private",
+          "signNote": "The law limits what an employer can ask about your health, and what you do share should be kept private.",
+          "choices": [
+            {
+              "text": "Say, \"I'd rather keep that private. Can we talk about the schedule one-on-one?\"",
+              "best": true,
+              "feedback": "Well said. It's polite and clear, and it keeps the conversation on the schedule. You don't owe your coworkers an explanation."
+            },
+            {
+              "text": "Explain everything in front of the group.",
+              "best": false,
+              "feedback": "Many people answer because they feel put on the spot. You didn't do anything wrong, but you're allowed to keep this private."
+            },
+            {
+              "text": "Say never mind and take back your request.",
+              "best": false,
+              "feedback": "One awkward question doesn't cancel your right to ask. You can ask again in private, or bring your instructor in."
+            }
+          ]
+        },
+        {
+          "when": "Two weeks later",
+          "story": "You tell a manager that an intern was left off a project because of their religion. The next week, your own hours are cut with no reason given.",
+          "sign": "Speaking up without punishment",
+          "signNote": "An employer can't punish you for reporting discrimination or for helping someone else report it.",
+          "choices": [
+            {
+              "text": "Decide that speaking up was a mistake and stay quiet from now on.",
+              "best": false,
+              "feedback": "It's normal to feel that way. But you did the right thing, and punishing someone for reporting is against the law."
+            },
+            {
+              "text": "Post about the company online.",
+              "best": false,
+              "feedback": "Being angry is fair. But a post could make this harder to fix. Start with people who can act on it."
+            },
+            {
+              "text": "Write down what happened, with dates, and tell your internship instructor.",
+              "best": true,
+              "feedback": "Yes. You don't have to prove why your hours were cut. Notes and dates help the adults who look into it."
+            }
+          ]
+        }
+      ],
+      "wrapUp": "Knowing your rights helps you ask clearly and early. You don't have to know the law perfectly to ask for help.",
+      "think": "Who would you talk to first if something at your internship seemed unfair?",
+      "support": "You can stop or skip this at any time. It won't affect your quiz or certificate. To talk with someone, go to a parent, a school counselor, or your WCSD internship instructor. School staff may need to share what you tell them to keep you safe. You can also call the EEOC at 1-800-669-4000."
+    },
     questions: [
       { q: "Which of the following employees are protected by the laws EEOC enforces?", options: ["Only full-time citizens", "Full-time, part-time, seasonal, and temporary employees", "Only employees over 18", "Only employees with written contracts"], correct: 1, reread: "rights-intro" },
       { q: "Generally, how many employees must a company have to be covered by the laws EEOC enforces?", options: ["At least 5", "At least 15", "At least 50", "At least 100"], correct: 1, reread: "rights-intro" },
@@ -345,31 +425,153 @@ const SECTIONS = [
     id: "harassment",
     name: "Harassment: Signs, Definition & Reporting",
     subtitle: "How to recognize illegal harassment and what to do about it",
-    attribution: "Adapted from materials published by the U.S. Equal Employment Opportunity Commission (EEOC)",
+    attribution: "Based on guidance from the U.S. Equal Employment Opportunity Commission (EEOC) and RAINN, the Rape, Abuse & Incest National Network",
     contentHtml: `
-      <p id="harassment-intro" data-label="Opening paragraphs">Workplace harassment based on race, color, national origin, sex, religion, disability, age (40 or older), or genetic information is illegal. You're also protected from being harassed or punished because you &mdash; or someone close to you, like a relative or close friend &mdash; complains about harassment. This is your right to be protected from retaliation.</p>
-      <p>Harassment can be verbal, physical, or visual, and it can happen on or off the job site. The harasser could be a manager, a manager in another area, a coworker, or others in your workplace, such as clients or customers. In general, teasing, casual comments, or single instances of inappropriate conduct are not illegal &mdash; for behavior to count as illegal harassment, it must be unwelcome, and it must be severe (very serious) or pervasive (happening frequently). Inappropriate behavior is also illegal if it results in your employer making an employment decision about you, such as refusing to promote you or demoting you.</p>
+      <p id="harassment-intro" data-label="Opening paragraphs">Workplace harassment based on race, color, national origin, sex, religion, disability, age (40 or older), or genetic information is illegal. You're also protected from being harassed or punished because you, or someone close to you like a relative or friend, complained about harassment. This is your right to be protected from retaliation.</p>
+      <p>Harassment can be verbal, physical, or visual, and it can happen on or off the job site. The harasser could be a manager, a manager in another area, a coworker, or others in your workplace, such as clients or customers. In general, teasing, casual comments, or single instances of inappropriate conduct are not illegal. For behavior to count as illegal harassment, it must be unwelcome, and it must be severe (very serious) or pervasive (happening frequently). Inappropriate behavior is also illegal if it results in your employer making an employment decision about you, such as refusing to promote you or demoting you.</p>
       <h3 id="harassment-signs">Harassment Doesn't Always Look Obvious</h3>
-      <p>Unwelcome sexual attention does not require physical contact or an explicit demand to count as harassment &mdash; repeated comments, unwanted messages, or someone "accidentally" showing up where you are can be enough. And if a supervisor dismisses a complaint or laughs it off, that does not excuse the employer's responsibility to stop the harassment.</p>
-      <h3 id="harassment-examples">Real Examples from Student Interns</h3>
+      <p>Unwelcome sexual attention does not require physical contact or an explicit demand to count as harassment. Repeated comments, unwanted messages, or someone "accidentally" showing up where you are can be enough. And if a supervisor dismisses a complaint or laughs it off, that does not excuse the employer's responsibility to stop the harassment.</p>
+      <h3 id="harassment-boundaries">Boundaries at Work</h3>
+      <p>A boundary is a limit on what is okay with you, such as who texts you, what they say, and how close they stand. You are allowed to have boundaries at work, even with a boss you like. These examples show the difference between normal, not okay, and serious.</p>
+      <div class="bound ok"><strong>Okay:</strong> about work, and fine for anyone to see
+        <ul>
+          <li>"Your shift moved to 3:00 tomorrow."</li>
+          <li>"Nice job with that customer today."</li>
+          <li>"How was your weekend?" asked in the break room</li>
+        </ul>
+      </div>
+      <div class="bound line"><strong>Crossing a line:</strong> personal, private, or about your looks. Speak up if you feel safe, and tell a trusted adult.
+        <ul>
+          <li>"You're so mature for your age. Text me tonight, just us."</li>
+          <li>"You looked really good today."</li>
+          <li>"Are you dating anyone?"</li>
+          <li>Jokes about dating or people's bodies</li>
+        </ul>
+      </div>
+      <div class="bound report"><strong>Report it now:</strong> secrets, threats, deals, or not stopping. Tell a trusted adult the same day.
+        <ul>
+          <li>"Delete these messages and don't tell your teacher."</li>
+          <li>"Send me a picture of you."</li>
+          <li>"I can get you better shifts if you go out with me."</li>
+          <li>Any touch you don't want, or remarks that continue after you said stop</li>
+        </ul>
+      </div>
+      <p>You never have to wait for something to reach the last box. You can tell someone about any of it, even if you aren't sure which box it belongs in.</p>
+      <h3 id="harassment-pushing">What Pushing a Boundary Looks Like</h3>
       <ul>
-        <li><strong>Luisa</strong>, a marketing intern, is offered a ride home by her supervisor, who then asks her out. When she says she'd rather keep things professional, he removes her from her shifts and her project the next day &mdash; this is sexual harassment, and the retaliation that followed is illegal too.</li>
-        <li><strong>Marcus</strong>, who stocks shelves at a grocery store, is repeatedly called "the foreigner" by a coworker mocking his accent in front of customers &mdash; this is harassment based on national origin.</li>
-        <li><strong>Priya</strong>, a restaurant host, has a manager who comments on her body and corners her in a walk-in freezer. She reports it and is cut from the schedule a week later with no explanation &mdash; both the harassment and the retaliation are illegal.</li>
-        <li><strong>Devon</strong>, who has a learning disability, is mocked by a coworker for how he reads order tickets. His supervisor laughs it off as the coworker "just messing around" &mdash; this is disability harassment, and the supervisor's inaction doesn't excuse the employer.</li>
-        <li><strong>Amara</strong>, 16, works at a movie theater where an older coworker comments on her age, messages her outside of work, and keeps "accidentally" running into her near her locker &mdash; this is sexual harassment, even though nothing has "happened" yet.</li>
+        <li><strong>Asking again</strong> after you said no.</li>
+        <li><strong>Calling it a joke:</strong> "Relax, I'm kidding."</li>
+        <li><strong>Using guilt:</strong> "After everything I've done for you?"</li>
+        <li><strong>Going a little further each time</strong> to see what you will allow.</li>
+      </ul>
+      <h3 id="harassment-words">Words You Can Use</h3>
+      <ul>
+        <li>"I keep work texts about work."</li>
+        <li>"Please don't comment on how I look."</li>
+        <li>"I need to check with my teacher first."</li>
+        <li>"No, thanks." You don't have to give a reason.</li>
+        <li>To a trusted adult: "Something at my internship is making me uncomfortable, and I need help."</li>
+      </ul>
+      <p>Many people freeze, laugh it off, or text back to keep the peace. That doesn't mean you agreed to it, and it isn't your fault. You can still report it, even much later.</p>
+      <h3 id="harassment-examples">What It Can Look Like</h3>
+      <ul>
+        <li><strong>Luisa</strong>, a marketing intern, is invited to dinner by her supervisor, just the two of them. When she says she'd rather keep things professional, he removes her from her shifts and her project the next day. An invitation alone may not be illegal, but punishing her for saying no likely is.</li>
+        <li><strong>Marcus</strong>, who stocks shelves at a grocery store, is repeatedly called "the foreigner" by a coworker mocking his accent in front of customers. This is harassment based on national origin.</li>
+        <li><strong>Priya</strong>, a restaurant host, has a manager who keeps commenting on how she looks and stands too close after she asks him to stop. She reports it and is cut from the schedule a week later with no explanation. Both the harassment and the retaliation are illegal.</li>
+        <li><strong>Devon</strong>, who has a learning disability, is mocked by a coworker for how he reads order tickets. His supervisor laughs it off as the coworker "just messing around." This is disability harassment, and the supervisor's inaction doesn't excuse the employer.</li>
+        <li><strong>Amara</strong>, 16, works at a movie theater where an older coworker comments on her age, messages her outside of work, and keeps "accidentally" running into her near her locker. This is sexual harassment, even though nothing has "happened" yet.</li>
       </ul>
       <h3 id="harassment-action">What To Do</h3>
-      <p>Take steps early, before harassment becomes severe or pervasive. Tell the harasser you find their behavior unwelcome, if you feel comfortable doing so. If you don't feel comfortable confronting them, or the harassment doesn't stop, tell your employer, your parents, another trusted adult, or the EEOC. Find out if your company has a harassment policy and who is responsible for handling it &mdash; once your employer knows, they're responsible for correcting the situation. If you don't promptly report workplace harassment, it may affect your rights.</p>
+      <p>Take steps early, before harassment becomes severe or pervasive. Tell the harasser you find their behavior unwelcome, if you feel comfortable doing so. If you don't feel comfortable confronting them, or the harassment doesn't stop, tell your employer, your parents, another trusted adult, or the EEOC. Find out if your company has a harassment policy and who is responsible for handling it. Once your employer knows, they're responsible for correcting the situation. If you don't promptly report workplace harassment, it may affect your rights.</p>
     `,
     calloutHtml: `
       <div class="callout gold" id="harassment-interns" data-label="Important: WBL Interns box">
-        <span class="co-label">IMPORTANT &mdash; WBL INTERNS</span>
+        <span class="co-label">IMPORTANT FOR WBL INTERNS</span>
         Report harassment to your employer <strong>and</strong> your WCSD internship instructor right away. Waiting to report can affect your rights, and your instructor can help you navigate the situation safely.
       </div>
     `,
+    scenario: {
+      "title": "Practice: Texts and Remarks",
+      "minutes": "About 3 minutes",
+      "label": "Which box",
+      "intro": "You just traded numbers with Riley, an adult coworker who helps run the schedule. At each step, choose what you would do. This story is made up, nothing graphic happens, and there is no score.",
+      "steps": [
+        {
+          "when": "First week",
+          "story": "Riley texts: \"Your shift moved to 3:00 tomorrow. See you then!\"",
+          "sign": "Okay",
+          "signNote": "It's about work, and it would be fine for anyone to see.",
+          "choices": [
+            {
+              "text": "Report Riley for texting you.",
+              "best": false,
+              "feedback": "It's good to stay alert, but this message is only about work. If your site has a rule against texting interns, ask your instructor about it."
+            },
+            {
+              "text": "Reply, \"Got it, thanks!\"",
+              "best": true,
+              "feedback": "Right. This is a normal work message. Not every text from an adult at work is a problem."
+            },
+            {
+              "text": "Ignore it and hope someone else tells you.",
+              "best": false,
+              "feedback": "You could miss your shift. A short reply is fine when a message is about work."
+            }
+          ]
+        },
+        {
+          "when": "Second week",
+          "story": "Riley texts at 10 p.m.: \"You looked really good today. Are you dating anyone?\"",
+          "sign": "Crossing a line",
+          "signNote": "It's personal, it's about your looks, and it has nothing to do with work.",
+          "choices": [
+            {
+              "text": "Answer politely so it doesn't get awkward.",
+              "best": false,
+              "feedback": "Lots of people would do this, and it isn't your fault if you did. You can still set a boundary next time, and you can still tell someone."
+            },
+            {
+              "text": "Wait to see if it happens again before you tell anyone.",
+              "best": false,
+              "feedback": "You don't have to wait for a second time. Telling someone early is easier, and it doesn't mean you're accusing Riley of a crime."
+            },
+            {
+              "text": "Reply, \"I keep work texts about work,\" and tell a trusted adult.",
+              "best": true,
+              "feedback": "Great. That's a clear boundary in one sentence. You could also skip the reply and go straight to a trusted adult."
+            }
+          ]
+        },
+        {
+          "when": "The next day",
+          "story": "Riley says, \"Can't you take a joke?\" and makes another remark about your looks in front of the team. That night you get a text: \"Don't tell your teacher about this.\"",
+          "sign": "Report it now",
+          "signNote": "Riley kept going after you set a boundary, and is now asking you to keep it secret.",
+          "choices": [
+            {
+              "text": "Save the texts, and tell your internship instructor and your employer today.",
+              "best": true,
+              "feedback": "Yes. Saved messages help, and telling both means someone can act at work and at school. If telling your employer feels unsafe, start with your instructor."
+            },
+            {
+              "text": "Stop taking breaks so you can avoid Riley.",
+              "best": false,
+              "feedback": "Avoiding someone can feel safer, but you shouldn't have to change your day because of what Riley is doing. An adult can step in."
+            },
+            {
+              "text": "Joke back so everyone moves on.",
+              "best": false,
+              "feedback": "People often do this to get through an uncomfortable moment. It doesn't make the remarks okay, and you can still report them."
+            }
+          ]
+        }
+      ],
+      "wrapUp": "The messages went from normal to personal to secret. You can speak up at any point. If you froze, laughed, or texted back, it still isn't your fault.",
+      "think": "What is one sentence you could say, in your own words, to set a boundary at work?",
+      "support": "You can stop or skip this at any time. It won't affect your quiz or certificate. To talk with someone, go to a parent, a school counselor, or your WCSD internship instructor. School staff may need to share what you tell them to keep you safe. RAINN's hotline is free, confidential, and open 24/7: call 800-656-4673 or text HOPE to 64673. In an emergency, call 911."
+    },
     questions: [
-      { q: "Which of these is protected against workplace harassment under EEOC law?", options: ["Only race and color", "Race, color, national origin, sex, religion, disability, age 40+, and genetic information", "Only sex-based harassment", "Only harassment by managers"], correct: 1, reread: "harassment-intro" },
+      { q: "Which message from a supervisor should you report right away?", options: ["Your shift moved to 3:00 tomorrow.", "Nice job with that customer today.", "Delete these messages and don't tell your teacher.", "Please bring your ID badge on Monday."], correct: 2, reread: "harassment-boundaries" },
       { q: "Who can be considered a harasser under these laws?", options: ["Only your direct manager", "Only coworkers", "A manager, coworker, client, or customer", "Only people outside the company"], correct: 2, reread: "harassment-intro" },
       { q: "For inappropriate behavior to count as illegal harassment, it generally must be:", options: ["Reported in writing", "Severe or pervasive", "Witnessed by a manager", "Repeated at least 10 times"], correct: 1, reread: "harassment-intro" },
       { q: "If harassment results in a negative job action, like being demoted or cut from the schedule, this is:", options: ["Unrelated to harassment law", "Still potentially illegal harassment", "Only illegal if it happens twice", "Only illegal for adult employees"], correct: 1, reread: "harassment-intro" },
@@ -378,33 +580,35 @@ const SECTIONS = [
       { q: "Why is it important to report harassment promptly?", options: ["It isn't important, you can wait as long as you want", "Delaying a report may affect your rights", "Reporting late gets you a bigger settlement", "Only adults need to report promptly"], correct: 1, reread: "harassment-action" },
       { q: "In Devon's example, his supervisor laughed off the harassment as the coworker \"just messing around.\" What does this mean for the employer?", options: ["The employer is off the hook since the supervisor didn't take it seriously", "The employer's responsibility to stop the harassment still applies", "It means it wasn't really harassment", "Devon should have laughed along too"], correct: 1, reread: "harassment-examples" },
       { q: "Which statement is true about unwelcome sexual attention and harassment?", options: ["It always requires physical touching to count as harassment", "It can count as harassment even without physical contact or an explicit demand", "It only counts as harassment if a manager witnesses it", "It only applies to adult employees"], correct: 1, reread: "harassment-signs" },
-      { q: "Before you're harassed, it's a good idea to find out whether your company has a policy that tells you:", options: ["The company dress code", "Who is responsible for handling harassment complaints", "How much overtime pay you'll receive", "The company's holiday schedule"], correct: 1, reread: "harassment-action" }
+      { q: "You laughed off a coworker's remark because you didn't know what to say. Can you still report it?", options: ["No, laughing means you agreed to it", "Yes, it isn't your fault and you can still report it", "Only if you report it within an hour", "Only if someone else heard it"], correct: 1, reread: "harassment-words" }
     ]
   },
   {
     id: "grooming",
     name: "Recognizing Grooming Behavior",
     subtitle: "How predators build trust before causing harm, and how to spot it",
-    attribution: "Adapted from materials published by RAINN, the Rape, Abuse & Incest National Network",
+    attribution: "Based on guidance from RAINN, the Rape, Abuse & Incest National Network",
     contentHtml: `
       <h3 id="grooming-definition">What Grooming Is</h3>
-      <p>Grooming is the deliberate act of building trust with a child, teen, or at-risk adult for the purpose of exploiting them sexually. It typically starts with friendship, mentorship, or kindness that gradually turns into manipulation and control. Grooming is a process, not a one-time event &mdash; it's perpetrated over weeks, months, or years, and often extends to the victim's family and community so the abuser can build trust with anyone who might interfere. The damage is real and lasting: long-term manipulation, eventual abuse, and the survivor's later realization that someone they trusted exploited them.</p>
+      <p>Grooming is when someone builds trust with a young person on purpose so they can take advantage of them sexually later. It usually starts out looking like kindness, friendship, or mentoring. It is a slow process, not one event, and it can take weeks, months, or longer. That is why it can be hard to see while it is happening.</p>
       <h3 id="grooming-risk">Who Is At Risk</h3>
-      <p>Grooming can happen to anyone, but two groups face the highest risk. <strong>Children</strong> are still developing their understanding of boundaries and trust, are often taught to obey adults without question, and can easily confuse attention with genuine affection. <strong>At-risk adults</strong> &mdash; people who rely on others for care, support, or resources, such as someone with a disability or someone facing financial or housing instability &mdash; can be targeted by someone who controls their resources, support, or safety, including through a caregiver, employer, or partner relationship.</p>
-      <h3 id="grooming-tactics">What Grooming Looks Like</h3>
-      <p>Grooming commonly combines three tactics. <strong>Physical grooming</strong> starts with "accidental" touches that gradually escalate &mdash; tickling, wrestling, hugging &mdash; before becoming sexual. <strong>Psychological grooming</strong> uses gifts, special attention, secret communication, and guilt, and often exploits power differences like age, size, or status. <strong>Community grooming</strong> is how an abuser builds a "good person" reputation with the victim's family, friends, and community to avoid detection and clear the way to commit abuse. Perpetrators can be anyone &mdash; acquaintances, coworkers, coaches, or people in positions of trust and authority, like a supervisor or mentor.</p>
-      <h3 id="grooming-age">Age Gaps and the Law</h3>
-      <p>Age alone doesn't make someone a predator, and it doesn't automatically make a relationship abusive. The concern arises when someone uses their age, authority, or life experience to exploit a person's developmental stage for their own gratification. A legal age of consent does not by itself make a relationship safe &mdash; grooming and exploitation often begin long before someone reaches that age, and at-risk adults can be manipulated regardless of their legal status. The real issue is power and exploitation, not just age or legality. Non-abusive relationships are rooted in mutual respect and freely given consent.</p>
-      <h3 id="grooming-flags">Red Flags to Watch For</h3>
+      <p>It can happen to anyone, of any gender. Two groups face the highest risk: <strong>children and teens</strong>, who are often taught to do what adults say, and <strong>at-risk adults</strong>, who depend on someone else for care, money, or housing.</p>
+      <h3 id="grooming-tactics">How It Works</h3>
+      <p>The person may give extra attention, gifts, or special opportunities, then use guilt or secrets to keep control. They often use a difference in power, such as age, money, or being the boss. Many also work to look like a great person to your family, friends, and coworkers, so that nobody suspects them. This is called <strong>community grooming</strong>. The person could be anyone, including a coworker, supervisor, coach, or mentor.</p>
+      <p>Most adults who help you at work are doing exactly what they should. A good mentor is glad for your parents and teachers to know what you talk about.</p>
+      <h3 id="grooming-flags">Warning Signs to Watch For</h3>
+      <p>Look for a pattern, not one moment.</p>
       <ul>
-        <li><strong>Isolating:</strong> persistent attempts to be alone with you, or discouraging other adults from being involved.</li>
-        <li><strong>Secrecy:</strong> asking you to keep things private, using private texts or DMs, or normalizing lying to others.</li>
-        <li><strong>Ignoring boundaries:</strong> excessive or unnecessary touching, sexual jokes, or disregard for your privacy.</li>
-        <li><strong>Special treatment:</strong> favoritism, unexplained gifts or favors, or compliments about your body or appearance.</li>
-        <li><strong>Role creep:</strong> someone inserting themselves into your life in ways that go far beyond what's expected of their actual role.</li>
+        <li><strong>Isolating:</strong> finding reasons to be alone with you, or discouraging you from involving other adults. <em>"You don't need to ask your teacher about this."</em></li>
+        <li><strong>Secrecy:</strong> private messages, or asking you to hide or delete things. <em>"This stays between us."</em></li>
+        <li><strong>Ignoring boundaries:</strong> personal remarks, unwanted touch, or not accepting your no. <em>"Don't be so uptight."</em></li>
+        <li><strong>Special treatment:</strong> gifts or favors that others don't get. <em>"I only do this for you."</em></li>
+        <li><strong>Role creep:</strong> acting far outside their job. A supervisor doesn't need to be your closest friend. <em>"I understand you better than your parents do."</em></li>
       </ul>
       <h3 id="grooming-action">What To Do If You Notice These Signs</h3>
-      <p>Trust your intuition &mdash; you don't need to be certain something is wrong to speak up. If it's safe to do so, address the behavior directly and clearly. Keep a record of what happened, with dates, names, and details, and save any evidence like texts or messages. Report your concerns promptly to a trusted adult or your WCSD internship instructor &mdash; you don't need to investigate or confirm anything first; that's the job of the people you report to. Never confront a suspected abuser if you feel unsafe doing so.</p>
+      <p>Trust your gut. You don't need to be sure, and you don't need proof. Tell a trusted adult or your WCSD internship instructor promptly. You don't have to investigate first, because that is the job of the people you tell. Keep a record with dates, names, and what happened, and save any messages. If you feel safe, you can tell the person to stop. If you don't feel safe, get away and get help first.</p>
+      <h3 id="grooming-fault">It Is Never Your Fault</h3>
+      <p>If you accepted a gift, kept a secret, or texted back, you did not cause this. The person who misused your trust is responsible. It is never too late to tell someone. If the first person you tell doesn't help, tell another.</p>
     `,
     calloutHtml: `
       <div class="callout gold">
@@ -413,69 +617,115 @@ const SECTIONS = [
       </div>
     `,
     scenario: {
-      title: "Practice: A New Internship",
-      minutes: "About 4 minutes",
-      intro: "You just started an internship you really wanted. Your supervisor, Dana, is friendly and well liked. At each step, choose what you would do. This story is made up, nothing graphic happens, and there is no score.",
-      steps: [
+      "title": "Practice: The Friendly Supervisor",
+      "minutes": "About 4 minutes",
+      "label": "Warning sign",
+      "intro": "You just started an internship you really wanted. Your supervisor, Dana, is friendly and well liked. At each step, choose what you would do. This story is made up, nothing graphic happens, and there is no score.",
+      "steps": [
         {
-          when: "Week 2",
-          story: "Dana says you are the most mature intern the company has ever had. The next day, Dana gives you wireless earbuds and says, \"The other interns didn't get any, so don't mention it.\"",
-          choices: [
-            { text: "Thank Dana and keep the gift quiet. It seems rude to say anything.", best: false, feedback: "Many people would do this, and wanting to be polite is normal. The part to notice is being asked to hide it. A gift that is okay doesn't have to be a secret." },
-            { text: "Mention the gift to a parent or your internship instructor.", best: true, feedback: "Good call. You aren't accusing anyone. You are just making sure another adult knows, and that is hard for someone with bad intentions to work around." },
-            { text: "Decide Dana must be dangerous and stop going to work.", best: false, feedback: "One gift doesn't prove anything, and you don't have to figure out what Dana intends. You also shouldn't have to give up your internship. Tell a trusted adult and let them help." }
-          ],
-          sign: "Special treatment",
-          signNote: "Gifts, favors, or praise that others don't get, especially with a request to keep quiet."
+          "when": "Week 2",
+          "story": "Dana gives you a gift and says, \"The other interns didn't get one, so don't mention it.\"",
+          "sign": "Special treatment",
+          "signNote": "Gifts, favors, or praise that others don't get, especially with a request to keep quiet.",
+          "choices": [
+            {
+              "text": "Keep the gift quiet. It seems rude to say anything.",
+              "best": false,
+              "feedback": "Many people would do this, and wanting to be polite is normal. The part to notice is being asked to hide it. A gift that is okay doesn't have to be a secret."
+            },
+            {
+              "text": "Mention the gift to a parent or your internship instructor.",
+              "best": true,
+              "feedback": "Good call. You aren't accusing anyone. You're just making sure another adult knows."
+            },
+            {
+              "text": "Decide Dana must be dangerous and stop going to work.",
+              "best": false,
+              "feedback": "One gift doesn't prove anything, and you don't have to figure out what Dana intends. Tell a trusted adult and let them help."
+            }
+          ]
         },
         {
-          when: "Week 3",
-          story: "Dana starts texting you at night. At first it's about your schedule. Then it's, \"You're so easy to talk to. Delete these, okay? People here wouldn't get our friendship.\"",
-          choices: [
-            { text: "Save the messages and show them to your instructor or another trusted adult.", best: true, feedback: "Yes. Being asked to delete messages is a strong reason to keep them. Write down dates and what was said too. You don't need more proof before you tell someone." },
-            { text: "Delete them, but stop answering at night.", best: false, feedback: "Not answering is a fair boundary. But deleting the messages removes a record that could help you, and nobody else knows what is going on yet." },
-            { text: "Keep chatting. Dana hasn't said anything bad.", best: false, feedback: "Grooming often feels friendly at first. That is how it works. The warning sign here isn't one bad word. It's the private messages and the secrecy." }
-          ],
-          sign: "Secrecy",
-          signNote: "Private messages, asking you to delete things, or asking you to hide the relationship."
+          "when": "Week 3",
+          "story": "Dana starts texting you about things that aren't work. One message says, \"You're so easy to talk to. Delete these, okay?\"",
+          "sign": "Secrecy",
+          "signNote": "Private messages, or asking you to hide or delete things.",
+          "choices": [
+            {
+              "text": "Save the messages and show them to a trusted adult.",
+              "best": true,
+              "feedback": "Yes. Being asked to delete messages is a strong reason to keep them. You don't need more proof before you tell someone."
+            },
+            {
+              "text": "Delete them, but stop answering.",
+              "best": false,
+              "feedback": "Not answering is a fair boundary. But deleting the messages removes a record that could help you, and nobody else knows what is going on yet."
+            },
+            {
+              "text": "Keep chatting. Dana hasn't said anything bad.",
+              "best": false,
+              "feedback": "Grooming often feels friendly at first. The sign here isn't one bad word. It's being asked to hide the conversation."
+            }
+          ]
         },
         {
-          when: "Week 5",
-          story: "Dana changes your schedule so the two of you close alone, then offers to drive you home. \"Don't bring your instructor into this. I'm the one who really looks out for you.\"",
-          choices: [
-            { text: "Accept the ride. Dana fills out your evaluation, and you don't want a bad one.", best: false, feedback: "That pressure is real, and Dana has power over you here. That is exactly why it isn't your fault, and why your instructor needs to know. Your instructor can help protect your placement." },
-            { text: "Say no to the ride and handle it by yourself.", best: false, feedback: "Saying no is a strong choice if you feel safe doing it. You also don't have to handle this alone. Dana is trying to cut you off from the people who can help, so reach out to one of them." },
-            { text: "Get home another way and contact your instructor that day.", best: true, feedback: "Great choice. You got yourself somewhere safe and brought in someone who can act. If you ever feel in danger, leave and call 911." }
-          ],
-          sign: "Isolating and role creep",
-          signNote: "Finding ways to be alone with you, pushing other adults out, and acting far outside a supervisor's role."
+          "when": "Week 5",
+          "story": "Dana offers to drive you home and says, \"You don't need to check with your instructor. I'm the one who really looks out for you.\"",
+          "sign": "Isolating and role creep",
+          "signNote": "Finding ways to be alone with you, pushing other adults out, or acting far outside a supervisor's role.",
+          "choices": [
+            {
+              "text": "Say yes. Dana fills out your evaluation.",
+              "best": false,
+              "feedback": "That pressure is real, and it's why this isn't your fault. It's also why your instructor needs to know. They can help protect your placement."
+            },
+            {
+              "text": "Say no and handle it by yourself.",
+              "best": false,
+              "feedback": "Saying no is a strong choice. You also don't have to handle this alone. Dana is trying to cut you off from people who can help, so reach out to one of them."
+            },
+            {
+              "text": "Say, \"I need to check with my teacher first,\" get home another way, and tell your instructor.",
+              "best": true,
+              "feedback": "Great choice. You used a simple sentence, got yourself home, and brought in someone who can act."
+            }
+          ]
         },
         {
-          when: "Week 6",
-          story: "Dana comments on how you look and puts a hand on your shoulder. You step back. Dana does it again and says, \"Relax. After everything I've done for you?\"",
-          choices: [
-            { text: "Leave the area, then tell your instructor, a parent, or another trusted adult right away.", best: true, feedback: "Yes. You don't owe anyone access to you because they were nice. Get away, tell someone, and write down what happened. If the first person doesn't help, tell another." },
-            { text: "Wait to see if it happens again so you can be sure.", best: false, feedback: "It's common to doubt yourself. But you already stepped back, and Dana ignored it. You don't need to be certain, and you don't need to investigate. That is the job of the people you tell." },
-            { text: "Feel like you caused this by accepting the gift, and say nothing.", best: false, feedback: "Many people feel this way, and it's what the guilt trip is meant to do. The adult is responsible, no matter what you accepted or how long you waited. It is never too late to tell someone." }
-          ],
-          sign: "Ignoring boundaries",
-          signNote: "Unwanted touch, comments about your body, or guilt when you say no."
+          "when": "Week 6",
+          "story": "You tell Dana you'd like to keep things about work. Dana says, \"After everything I've done for you? I thought you were more mature than that.\"",
+          "sign": "Ignoring boundaries",
+          "signNote": "Not accepting your no, or using guilt to change your mind.",
+          "choices": [
+            {
+              "text": "Apologize and go back to how things were.",
+              "best": false,
+              "feedback": "Guilt is hard to push back on, and that is why people use it. You didn't do anything wrong. Respectful adults accept a no."
+            },
+            {
+              "text": "End the conversation and tell a trusted adult that day.",
+              "best": true,
+              "feedback": "Yes. You set a clear boundary, and Dana pushed it. You don't owe anyone your time or trust because they were nice to you."
+            },
+            {
+              "text": "Say nothing, because you accepted the gift.",
+              "best": false,
+              "feedback": "Many people feel this way. Accepting a gift doesn't make any of this your fault, and it's never too late to tell someone."
+            }
+          ]
         }
       ],
-      wrapUp: "Nothing here looked like an emergency at first. The pattern is what matters, and you could have told someone at any step. If something like this has happened to you, it is not your fault, whatever choices you made.",
-      think: "Who is one person at your internship and one person outside it that you would tell?"
+      "wrapUp": "Nothing here looked like an emergency at first. The pattern is what matters, and you could have told someone at any step. If something like this has happened to you, it is not your fault, whatever choices you made.",
+      "think": "Who is one person at school and one person outside school that you would tell?",
+      "support": "You can stop or skip this at any time. It won't affect your quiz or certificate. To talk with someone, go to a parent, a school counselor, or your WCSD internship instructor. School staff may need to share what you tell them to keep you safe. RAINN's hotline is free, confidential, and open 24/7: call 800-656-4673 or text HOPE to 64673. In an emergency, call 911."
     },
-    resources: [
-      { verb: "Read", title: "Get the Facts About Grooming", source: "RAINN", url: "https://rainn.org/get-the-facts-about-sexual-violence/get-the-facts-about-grooming/",
-        note: "This article talks about sexual abuse. If any of it is hard to read, you can stop and talk with a trusted adult or use the hotline above." }
-    ],
     questions: [
       { q: "Grooming is best described as:", options: ["A single inappropriate comment", "A deliberate, gradual process of building trust to enable sexual abuse", "A type of workplace training", "A background check process"], correct: 1, reread: "grooming-definition" },
       { q: "Grooming typically unfolds:", options: ["In a single conversation", "Over weeks, months, or years", "Only through text messages", "Only between strangers"], correct: 1, reread: "grooming-definition" },
       { q: "\"Community grooming\" refers to:", options: ["Group therapy sessions", "An abuser building a trusted reputation with family, friends, and community to avoid suspicion", "A community service requirement", "A type of team-building event"], correct: 1, reread: "grooming-tactics" },
       { q: "Which relationship dynamic can create a higher risk for grooming?", options: ["Peer-to-peer friendships only", "Power imbalances, such as supervisor and intern", "Relationships between family members only", "None, grooming risk is random"], correct: 1, reread: "grooming-tactics" },
       { q: "Which of the following is a red flag for grooming behavior?", options: ["A supervisor treats all interns the same", "Someone repeatedly asks to be alone with you and asks you to keep it secret", "A coworker says hello in the morning", "A manager gives clear, public feedback to the whole team"], correct: 1, reread: "grooming-flags" },
-      { q: "Does a legal age of consent alone guarantee a relationship isn't exploitative?", options: ["Yes, if it's legal it's automatically fine", "No, power and exploitation matter beyond just legal age", "Age of consent doesn't apply to grooming at all", "Only law enforcement can decide this, age is irrelevant"], correct: 1, reread: "grooming-age" },
+      { q: "An intern accepted gifts from a supervisor and kept them secret. Now the supervisor is pressuring them. Who is responsible?", options: ["The intern, for accepting the gifts", "Both of them equally", "The supervisor", "No one, because gifts are normal"], correct: 2, reread: "grooming-fault" },
       { q: "If an adult at your workplace gives you gifts, texts you privately, and asks you to keep it secret from your parents or supervisor, you should:", options: ["Assume it's normal mentorship", "Recognize these as warning signs and tell a trusted adult", "Keep the secret so you don't seem ungrateful", "Wait to see if it gets worse before saying anything"], correct: 1, reread: "grooming-flags" },
       { q: "When reporting suspected grooming, experts recommend that you:", options: ["Investigate and confirm it's true before reporting", "Report your concerns promptly, without trying to investigate first", "Only report if you have video evidence", "Handle it privately without telling anyone"], correct: 1, reread: "grooming-action" },
       { q: "Besides children, which other group is highlighted as being at high risk for grooming?", options: ["Coworkers of the same age", "At-risk adults, such as those who depend on others for care or support", "Only people who live alone", "Only people over age 65"], correct: 1, reread: "grooming-risk" },
@@ -486,34 +736,124 @@ const SECTIONS = [
     id: "trafficking",
     name: "Human Trafficking Awareness",
     subtitle: "Common indicators and how to report suspected trafficking safely",
-    attribution: "Adapted from materials published by the U.S. Department of Homeland Security's Blue Campaign",
+    attribution: "Based on guidance from the U.S. Department of Homeland Security's Blue Campaign",
     contentHtml: `
-      <p id="trafficking-intro" data-label="Opening paragraph">Human trafficking can affect anyone, and everyone has a role to play in spotting it. Not all indicators are present in every trafficking situation, and the presence or absence of any one sign is not proof by itself &mdash; investigating suspected cases is the job of law enforcement. Knowing the common indicators helps you recognize when something may be wrong and get the right people involved.</p>
+      <p id="trafficking-intro" data-label="Opening paragraph">Human trafficking can affect anyone, and everyone has a role to play in spotting it. Not all indicators are present in every trafficking situation, and the presence or absence of any one sign is not proof by itself. Investigating suspected cases is the job of law enforcement. Knowing the common indicators helps you recognize when something may be wrong and get the right people involved.</p>
+      <h3 id="trafficking-jobs">Job Offers That Aren't What They Seem</h3>
+      <p>Trafficking means using force, lies, or pressure to make someone work or do sexual acts for another person's benefit. It can start with a fake job offer. Be careful if a job:</p>
+      <ul>
+        <li>pays far more than similar jobs</li>
+        <li>doesn't ask about your experience</li>
+        <li>asks for photos or personal information it doesn't need</li>
+        <li>charges you a large fee to start</li>
+        <li>asks you to keep it secret or lie about your age</li>
+      </ul>
+      <p>Your WCSD internship site is checked by the district before you start. If another offer sounds too good to be true, show it to a trusted adult before you answer.</p>
       <h3 id="trafficking-behavior">Behavioral Indicators</h3>
-      <p>Watch for signs like someone appearing disconnected from family, friends, or community with no clear explanation; a child who has suddenly stopped attending school; a sudden or dramatic change in someone's behavior; or someone who seems disoriented, confused, fearful, timid, or submissive. Also notice whether the person appears to be coached on what to say, or is often in the company of someone they defer to &mdash; someone who seems to control where they go or who they talk to.</p>
+      <p>Watch for signs like someone appearing disconnected from family, friends, or community with no clear explanation; a child who has suddenly stopped attending school; a sudden or dramatic change in someone's behavior; or someone who seems disoriented, confused, fearful, timid, or submissive. Also notice whether the person appears to be coached on what to say, or is often in the company of someone they defer to, or someone who seems to control where they go or who they talk to.</p>
       <h3 id="trafficking-physical">Physical and Living-Condition Indicators</h3>
-      <p>Physical signs can include bruises in various stages of healing, or signs of being denied food, water, sleep, or medical care. Living-condition indicators include unsuitable or unstable living conditions, a lack of personal possessions, and restricted freedom of movement &mdash; for example, the person cannot freely leave where they live, or unreasonable security measures are in place.</p>
+      <p>Physical signs can include bruises in various stages of healing, or signs of being denied food, water, sleep, or medical care. Living-condition indicators include unsuitable or unstable living conditions, a lack of personal possessions, and restricted freedom of movement. For example, the person cannot freely leave where they live, or unreasonable security measures are in place.</p>
       <h3 id="trafficking-minors">A Note on Minors</h3>
-      <p>One indicator deserves special attention: whether a juvenile is engaged in commercial sex acts. If a minor is involved in commercial sex, that alone is treated as a trafficking indicator under federal law, regardless of whether force, fraud, or coercion is visible.</p>
-      <p id="trafficking-reporting" data-label="Reporting safely paragraph">If you suspect trafficking, never confront the suspected trafficker or alert the victim to your suspicions &mdash; your safety and theirs comes first. Instead, report what you noticed to law enforcement or one of the hotlines below.</p>
-      <p id="trafficking-hotline" data-label="About the National Human Trafficking Hotline paragraph">The National Human Trafficking Hotline is not a law enforcement agency itself &mdash; it's operated by Polaris Project, a nonprofit organization that receives federal funding. Calling it won't automatically involve police, but the hotline can connect you with law enforcement, victim services, and other local resources when needed.</p>
+      <p>Under federal law, anyone under 18 who is involved in commercial sex is treated as a trafficking victim. It doesn't matter whether force or threats can be seen. A young person in this situation needs help and is not in trouble for telling someone.</p>
+      <p id="trafficking-reporting" data-label="Reporting safely paragraph">If you suspect trafficking, never confront the suspected trafficker or alert the victim to your suspicions. Your safety and theirs come first. Instead, report what you noticed to law enforcement or one of the hotlines below.</p>
+      <p id="trafficking-hotline" data-label="About the National Human Trafficking Hotline paragraph">The National Human Trafficking Hotline is not a law enforcement agency itself. It's run by a nongovernmental organization that receives federal funding. Calling it won't automatically involve police, but the hotline can connect you with law enforcement, victim services, and other local resources when needed.</p>
     `,
     calloutHtml: `
       <div class="stat-box" id="trafficking-numbers" data-label="Hotline numbers box">
-        <div class="stat-label">ICE HSI Tip Line &middot; 24/7</div>
+        <div class="stat-label">Homeland Security Tip Line &middot; 24/7</div>
         <div class="stat-num">1-866-347-2423</div>
         <div class="stat-label">National Human Trafficking Hotline &middot; 24/7</div>
         <div class="stat-num">1-888-373-7888</div>
         <div class="stat-caption">Or text HELP or INFO to 233733 (BeFree). Both lines are free and confidential.</div>
       </div>
     `,
+    scenario: {
+      "title": "Practice: The Dream Job",
+      "minutes": "About 3 minutes",
+      "label": "What to notice",
+      "intro": "You and your friend Sam are both looking for summer work. At each step, choose what you would do. This story is made up, nothing graphic happens, and there is no score.",
+      "steps": [
+        {
+          "when": "Saturday",
+          "story": "A stranger messages you online about a job in another state. It pays three times what other jobs pay, and you don't need any experience.",
+          "sign": "Too good to be true",
+          "signNote": "Very high pay, no questions about experience, or a job far from home.",
+          "choices": [
+            {
+              "text": "Reply right away before the job is gone.",
+              "best": false,
+              "feedback": "Feeling rushed is part of how this works. A real employer will give you time to think and to talk with your family."
+            },
+            {
+              "text": "Show the message to a trusted adult before you answer.",
+              "best": true,
+              "feedback": "Smart. A second set of eyes catches things that are easy to miss when you're excited."
+            },
+            {
+              "text": "Send it to Sam, who needs the money more.",
+              "best": false,
+              "feedback": "It's kind to think of Sam. But passing it along puts Sam at the same risk. Check it with an adult first."
+            }
+          ]
+        },
+        {
+          "when": "Sunday",
+          "story": "The person asks for a photo of you and a $200 uniform fee, and says, \"Keep this between us for now.\"",
+          "sign": "Requests that don't fit a real job",
+          "signNote": "Photos the job doesn't need, a large fee up front, or being asked to keep it secret.",
+          "choices": [
+            {
+              "text": "Send the photo but not the money.",
+              "best": false,
+              "feedback": "Holding back the money is wise. But a photo can be misused too, and a real employer wouldn't ask you to keep a job secret."
+            },
+            {
+              "text": "Ask the person a few more questions.",
+              "best": false,
+              "feedback": "Someone who is lying will usually have an answer ready. You don't have to figure this out alone."
+            },
+            {
+              "text": "Stop replying, save the messages, and tell a trusted adult.",
+              "best": true,
+              "feedback": "Yes. You protected yourself, and the saved messages could help protect someone else."
+            }
+          ]
+        },
+        {
+          "when": "Later that summer",
+          "story": "Sam took a different job out of town. Sam's boss keeps Sam's ID and paycheck and answers Sam's phone. Sam sounds nervous.",
+          "sign": "Someone else in control",
+          "signNote": "Another person controls someone's ID, money, or who they can talk to.",
+          "choices": [
+            {
+              "text": "Tell a trusted adult right away, and call the hotline together.",
+              "best": true,
+              "feedback": "Yes. You don't have to be sure. The National Human Trafficking Hotline can talk through what you noticed. If Sam is in danger right now, call 911."
+            },
+            {
+              "text": "Call the boss and demand that they let Sam go.",
+              "best": false,
+              "feedback": "You want to protect Sam, and that matters. But confronting the boss could put both of you at risk. Let trained people handle it."
+            },
+            {
+              "text": "Decide it's none of your business.",
+              "best": false,
+              "feedback": "It's easy to doubt yourself. Telling someone what you noticed isn't overreacting. It could be the help Sam needs."
+            }
+          ]
+        }
+      ],
+      "wrapUp": "Most job offers are real, and one sign alone doesn't prove anything. Checking with a trusted adult first is always a good move.",
+      "think": "Who would you show a job offer to before you said yes?",
+      "support": "You can stop or skip this at any time. It won't affect your quiz or certificate. To talk with someone, go to a parent, a school counselor, or your WCSD internship instructor. School staff may need to share what you tell them to keep you safe. The National Human Trafficking Hotline is open 24/7: call 1-888-373-7888 or text HELP to 233733. In an emergency, call 911."
+    },
     questions: [
       { q: "According to this training, who is responsible for investigating suspected human trafficking?", options: ["Any concerned citizen", "Law enforcement", "The victim's employer", "School administrators"], correct: 1, reread: "trafficking-intro" },
       { q: "Which of these could be a possible indicator of human trafficking?", options: ["Someone appears disconnected from family and community, with no clear explanation", "Someone takes regular lunch breaks", "Someone has a normal work schedule", "Someone talks openly about their weekend plans"], correct: 0, reread: "trafficking-behavior" },
       { q: "Which physical sign might indicate possible trafficking or abuse?", options: ["A neat uniform", "Bruises in various stages of healing", "New shoes", "A confident handshake"], correct: 1, reread: "trafficking-physical" },
       { q: "If you suspect someone is being trafficked, what should you do?", options: ["Confront the suspected trafficker directly", "Alert the victim to your suspicions immediately", "Avoid direct confrontation and report to law enforcement or a hotline", "Do nothing since it's not your business"], correct: 2, reread: "trafficking-reporting" },
-      { q: "What is the number for the ICE Homeland Security Investigations Tip Line?", options: ["1-800-669-4000", "1-866-347-2423", "911", "1-888-373-7888"], correct: 1, reread: "trafficking-numbers" },
-      { q: "What is the National Human Trafficking Hotline number?", options: ["1-866-347-2423", "1-888-373-7888", "1-800-656-4673", "211"], correct: 1, reread: "trafficking-numbers" },
+      { q: "Which job offer has warning signs of a scam or trafficking?", options: ["It asks for a resume and two references", "It pays far more than similar jobs and asks you to keep it secret", "It lists the hours and the hourly pay", "It invites your parent to visit the workplace"], correct: 1, reread: "trafficking-jobs" },
+      { q: "A job offer online sounds too good to be true. What should you do first?", options: ["Pay the starting fee before someone else gets the job", "Send the photos they asked for", "Show it to a trusted adult before you answer", "Accept it and see what happens"], correct: 2, reread: "trafficking-jobs" },
       { q: "Is the National Human Trafficking Hotline a law enforcement agency?", options: ["Yes, it's run by the FBI", "No, it's operated by a federally funded nongovernmental organization", "Yes, it's run by ICE", "No, it's run by a private company with no funding"], correct: 1, reread: "trafficking-hotline" },
       { q: "Why is your safety emphasized when reporting suspected trafficking?", options: ["It isn't important", "Confronting a trafficker directly could endanger you and the victim", "Reporting is illegal", "You should always intervene physically"], correct: 1, reread: "trafficking-reporting" },
       { q: "If a minor is engaged in commercial sex acts, this is:", options: ["Never considered a trafficking indicator", "Treated as a trafficking indicator under federal law, regardless of visible force or coercion", "Only a concern if the minor asks for help", "Not something you should ever report"], correct: 1, reread: "trafficking-minors" },
@@ -524,23 +864,35 @@ const SECTIONS = [
     id: "relationships",
     name: "Building Strong Working Relationships",
     subtitle: "Practical habits that build trust and set you up for success",
-    attribution: "Adapted from materials published by Indeed.com",
+    attribution: "Based on workplace advice published by Indeed",
     contentHtml: `
-      <p id="relationships-intro" data-label="Opening paragraph">Positive relationships with coworkers are a major part of career success. Employees with strong workplace relationships report higher job satisfaction, better productivity, and more support when things get stressful &mdash; along with higher retention and more comfort in meetings and presentations. All of this matters during your internship and beyond.</p>
-      <h3 id="relationships-core">Core Elements</h3>
-      <p>Good workplace relationships tend to share a few key elements: <strong>trust</strong> &mdash; the ability to rely on your coworkers; <strong>acceptance</strong> &mdash; understanding one another's role; being a reliable <strong>team member</strong> who does their fair share and gives credit where it's due; and <strong>open communication</strong> &mdash; asking questions and getting to know your coworkers.</p>
-      <h3 id="relationships-self">Know Yourself First</h3>
-      <p>Before you can build strong relationships with others, it helps to understand your own emotional intelligence:</p>
+      <p id="relationships-intro" data-label="Opening paragraph">Getting along with coworkers makes work better. People with good relationships at work tend to enjoy their jobs more, get more done, and have more support on hard days. You don't have to be best friends with anyone. You do need to be someone others can count on.</p>
+      <h3 id="relationships-core">Four Things Good Work Relationships Share</h3>
       <ul>
-        <li><strong>Self-awareness:</strong> knowing your own needs and wants in your career and relationships.</li>
+        <li><strong>Trust:</strong> you can rely on each other.</li>
+        <li><strong>Acceptance:</strong> you understand each other's roles.</li>
+        <li><strong>Teamwork:</strong> you do your fair share and give credit when it's due.</li>
+        <li><strong>Open communication:</strong> you ask questions, listen, and speak honestly.</li>
+      </ul>
+      <h3 id="relationships-self">Know Yourself First</h3>
+      <p>These four skills are often called <strong>emotional intelligence</strong>:</p>
+      <ul>
+        <li><strong>Self-awareness:</strong> knowing what you feel, need, and want.</li>
         <li><strong>Self-regulation:</strong> managing your emotions and reactions with your long-term goals in mind.</li>
-        <li><strong>Empathy:</strong> understanding and relating to someone else's situation.</li>
-        <li><strong>Social skills:</strong> teamwork, communication, conflict resolution, and problem-solving.</li>
+        <li><strong>Empathy:</strong> understanding what someone else is going through.</li>
+        <li><strong>Social skills:</strong> working together, communicating, and solving conflicts.</li>
       </ul>
       <h3 id="relationships-habits">Practical Habits</h3>
-      <p>In practice, this looks like asking questions and genuinely listening &mdash; giving coworkers the chance to share before you do, which builds your reputation as a good communicator. It means offering help when a coworker is overwhelmed, and being willing to ask for help yourself; relationships involve both give and take. It also means appreciating that every coworker's role comes with different goals and pressures, rather than jumping to blame when something goes wrong.</p>
+      <ul>
+        <li>Ask questions, and really listen to the answers.</li>
+        <li>Offer help when someone is struggling, and ask for help when you need it. Doing this shows you can be trusted and relied on.</li>
+        <li>Remember that every role has its own goals and pressures. This helps you avoid blame and unnecessary conflict.</li>
+        <li>Skip the gossip, and follow your workplace's rules.</li>
+      </ul>
       <h3 id="relationships-follow">Follow Through</h3>
-      <p>Two habits matter more than almost anything else: keeping your commitments, so people know they can rely on you (and being realistic when you can't, rather than overpromising), and being present &mdash; putting away distractions like your phone and giving your full attention to the people and tasks in front of you.</p>
+      <p>Keep your commitments so people learn to trust you. If you can't finish something on time, say so early. Be present too: put your phone away, and give your full attention to the person or task in front of you.</p>
+      <h3 id="relationships-healthy">Friendly Is Not the Same as Secret</h3>
+      <p>A healthy work relationship respects your boundaries, and nobody asks you to hide it. If one starts to feel uncomfortable, use what you learned in the earlier topics and tell a trusted adult.</p>
     `,
     calloutHtml: `
       <div class="callout green">
@@ -548,10 +900,86 @@ const SECTIONS = [
         Strong workplace relationships are built through small, consistent actions: show up, listen, follow through, and treat every coworker's contribution with respect.
       </div>
     `,
-    resources: [
-      { verb: "Read", title: "How To Build Good Working Relationships at Work", source: "Indeed", url: "https://www.indeed.com/career-advice/starting-new-job/how-to-build-good-working-relationships",
-        note: "As you read, pick one tip to try during your first week." }
-    ],
+    scenario: {
+      "title": "Practice: Your First Month",
+      "minutes": "About 3 minutes",
+      "label": "Skill",
+      "intro": "You're settling in at your internship. At each step, choose what you would do. This story is made up, and there is no score.",
+      "steps": [
+        {
+          "when": "Week 1",
+          "story": "Your supervisor explains a task quickly and walks away. You understood about half of it.",
+          "sign": "Open communication",
+          "signNote": "Asking questions early saves time and builds trust.",
+          "choices": [
+            {
+              "text": "Do your best and hope it's right.",
+              "best": false,
+              "feedback": "Wanting to look capable is normal. But guessing could mean doing the work twice. Asking is what capable people do."
+            },
+            {
+              "text": "Say, \"I want to get this right. Can you show me the second part again?\"",
+              "best": true,
+              "feedback": "Great. You showed that you care about the work, and you asked for exactly what you need."
+            },
+            {
+              "text": "Wait until someone notices you're stuck.",
+              "best": false,
+              "feedback": "They may not notice for a while. A quick question helps everyone."
+            }
+          ]
+        },
+        {
+          "when": "Week 2",
+          "story": "You promised to finish a project by Friday. On Wednesday you realize you won't make it.",
+          "sign": "Follow through",
+          "signNote": "Keep your commitments, and speak up early when you can't.",
+          "choices": [
+            {
+              "text": "Tell your supervisor today, and share a plan to finish.",
+              "best": true,
+              "feedback": "Yes. Early news gives your team time to adjust. People trust those who are honest about problems."
+            },
+            {
+              "text": "Say nothing and turn it in late.",
+              "best": false,
+              "feedback": "It's tempting to avoid the conversation. But a surprise on Friday is harder on the team than a heads-up on Wednesday."
+            },
+            {
+              "text": "Turn in half and say it's done.",
+              "best": false,
+              "feedback": "This might get you through Friday, but it can cost you trust once someone notices."
+            }
+          ]
+        },
+        {
+          "when": "Week 4",
+          "story": "In the break room, two coworkers start making fun of another intern who isn't there. They ask what you think.",
+          "sign": "Empathy and respect",
+          "signNote": "Treat people the same way whether or not they're in the room.",
+          "choices": [
+            {
+              "text": "Laugh along so you fit in.",
+              "best": false,
+              "feedback": "Wanting to belong is human. But people may wonder what you say about them. You can be friendly without joining in."
+            },
+            {
+              "text": "Report them to the head of the company.",
+              "best": false,
+              "feedback": "If it keeps happening or gets cruel, tell your supervisor or instructor. For a first comment, a smaller step may be enough."
+            },
+            {
+              "text": "Say, \"I like working with them,\" and change the subject.",
+              "best": true,
+              "feedback": "Nicely done. You stayed kind and calm, and didn't add to it. If it continues, tell your supervisor or instructor."
+            }
+          ]
+        }
+      ],
+      "wrapUp": "Trust is built in small moments like these. You'll make mistakes. Being honest and trying again counts for a lot.",
+      "think": "Which of these skills is a strength of yours, and which one do you want to practice?",
+      "support": "You can stop or skip this at any time. It won't affect your quiz or certificate. If something at work is bothering you, talk with a parent, a school counselor, or your WCSD internship instructor."
+    },
     questions: [
       { q: "Which of these is a benefit of strong workplace relationships?", options: ["Increased productivity and job satisfaction", "Guaranteed promotions", "Lower pay", "Fewer work responsibilities"], correct: 0, reread: "relationships-intro" },
       { q: "Which of the following is one of the core elements of a good workplace relationship described in this training?", options: ["Competition", "Trust", "Avoidance", "Secrecy"], correct: 1, reread: "relationships-core" },
@@ -708,7 +1136,7 @@ function renderLanding() {
     <div class="card">
       <div class="card-body">
         <h2 class="section-title">Welcome</h2>
-        <p style="margin:0 0 12px;">This training covers five required safety topics before you begin your Work-Based Learning internship. Complete topics in order &mdash; each one unlocks the next once you score 100% on its quiz. Plan on about 35&ndash;45 minutes in total, roughly 5&ndash;10 minutes per topic including the quiz &mdash; so there's no need to do it all in one sitting.</p>
+        <p style="margin:0 0 12px;">This training covers five required safety topics before you begin your Work-Based Learning internship. Complete topics in order. Each one unlocks the next once you score 100% on its quiz. Plan on about an hour in total, roughly 10&ndash;15 minutes per topic including a short practice story and the quiz. There's no need to do it all in one sitting.</p>
         <p style="margin:0 0 14px;">You can complete one topic at a time and come back later; your progress is saved on this device. Just return to the same link on the same computer/browser to pick up where you left off.</p>
         ${overallProgressHtml()}
         <label for="studentNameInput">Your full name</label>
@@ -837,7 +1265,6 @@ function renderContent() {
         <div class="content-body">${sec.contentHtml}</div>
         ${sec.calloutHtml}
         ${sec.scenario ? `<div class="scenario" id="scenarioBox">${scenarioHtml(sec.scenario)}</div>` : ""}
-        ${resourcesHtml(sec)}
         <div class="btn-row">
           <button class="btn-secondary" onclick="backToLanding()">&larr; Back to topics</button>
           <button class="btn-primary" onclick="goToQuiz()">I've read this &mdash; Start the quiz</button>
@@ -882,7 +1309,6 @@ function renderReview() {
         <div class="content-body">${sec.contentHtml}</div>
         ${sec.calloutHtml}
         ${sec.scenario ? `<div class="scenario" id="scenarioBox">${scenarioHtml(sec.scenario)}</div>` : ""}
-        ${resourcesHtml(sec)}
         <div class="btn-row">
           <button class="btn-secondary" onclick="backToLanding()">&larr; Back to topics</button>
           <button class="btn-primary" onclick="startSection(${state.activeSectionIndex})">Retake Quiz</button>
@@ -896,10 +1322,7 @@ function renderReview() {
    Nothing is scored or saved, and it can be skipped. */
 function scenarioHtml(sc) {
   const { step, choice } = state.scenario;
-  const support = `
-    <div class="sc-support">
-      <p><strong>You can stop or skip this at any time.</strong> It won't affect your quiz or certificate. To talk with someone, go to a parent, a school counselor, or your WCSD internship instructor. RAINN's hotline is free, confidential, and open 24/7: call <a href="tel:+18006564673">800-656-4673</a> or text HOPE to 64673. In an emergency, call 911.</p>
-    </div>`;
+  const support = `<div class="sc-support"><p>${esc(sc.support)}</p></div>`;
 
   if (step < 0) {
     return `
@@ -935,7 +1358,7 @@ function scenarioHtml(sc) {
     ${picked ? `
       <div class="sc-feedback ${picked.best ? "best" : ""}" tabindex="-1">
         <p>${esc(picked.feedback)}</p>
-        <p><strong>Warning sign: ${esc(st.sign)}.</strong> ${esc(st.signNote)}</p>
+        <p><strong>${esc(sc.label)}: ${esc(st.sign)}.</strong> ${esc(st.signNote)}</p>
       </div>
       <p>You can pick another answer to see what it leads to.</p>
       <button class="btn-primary" onclick="scenarioGo(${step + 1})">${step + 1 < sc.steps.length ? "See what happens next" : "Finish the story"}</button>` : ""}
@@ -958,15 +1381,6 @@ function scenarioGo(step) {
 function scenarioPick(choice) {
   state.scenario.choice = choice;
   updateScenario(".sc-feedback");
-}
-
-function resourcesHtml(sec) {
-  if (!sec.resources) return "";
-  return `<div class="resources">
-    <h3>Also Required for This Topic</h3>
-    ${sec.resources.map(r => `
-      <p><strong>${esc(r.verb)}:</strong> <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a> (${esc(r.source)}, opens in a new tab)<br>${esc(r.note)}</p>`).join("")}
-  </div>`;
 }
 
 function stepperHtml(step) {
