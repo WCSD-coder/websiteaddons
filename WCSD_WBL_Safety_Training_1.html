@@ -233,6 +233,11 @@
   .q-result.missed { color: var(--red); }
   .btn-reread { background: #fff; color: var(--blue); border: 1px solid var(--blue); font-size: 13px; padding: 6px 12px; margin: 8px 6px 0 0; text-align: left; }
   .reread-list { border-left: 5px solid var(--gold); background: var(--gold-light); border-radius: 5px; padding: 12px 15px; margin: 0 0 14px; font-size: 14px; }
+  .resources { border: 1px solid var(--border); border-radius: 5px; padding: 12px 15px; margin-top: 14px; font-size: 14px; }
+  .resources h3 { color: var(--navy); font-size: 15.5px; margin: 0 0 6px; }
+  .resources p { margin: 0; }
+  .resources a { color: var(--blue); font-weight: 700; }
+
   .reread { box-shadow: 0 0 0 5px var(--gold-light); background: var(--gold-light); }
   .reread:focus { outline: 2px solid var(--gold); outline-offset: 5px; }
 
@@ -279,6 +284,7 @@
    questions). Nothing else in the app needs to change.
    Each question's "reread" is the id of the part of contentHtml or
    calloutHtml that answers it. Missed questions send students there.
+   "resources" (optional) lists outside materials the topic links to.
    Parts that are not headings also need a data-label to name them.
    ========================================================================= */
 const SECTIONS = [
@@ -390,6 +396,10 @@ const SECTIONS = [
         Trust your instincts and report early. For confidential support, RAINN's National Sexual Assault Hotline is available 24/7 at 800.656.HOPE (4673), by chat at RAINN.org/hotline, or by texting "HOPE" to 64673.
       </div>
     `,
+    resources: [
+      { verb: "Read", title: "Get the Facts About Grooming", source: "RAINN", url: "https://rainn.org/get-the-facts-about-sexual-violence/get-the-facts-about-grooming/",
+        note: "This article talks about sexual abuse. If any of it is hard to read, you can stop and talk with a trusted adult or use the hotline above." }
+    ],
     questions: [
       { q: "Grooming is best described as:", options: ["A single inappropriate comment", "A deliberate, gradual process of building trust to enable sexual abuse", "A type of workplace training", "A background check process"], correct: 1, reread: "grooming-definition" },
       { q: "Grooming typically unfolds:", options: ["In a single conversation", "Over weeks, months, or years", "Only through text messages", "Only between strangers"], correct: 1, reread: "grooming-definition" },
@@ -428,6 +438,10 @@ const SECTIONS = [
         <div class="stat-caption">Or text HELP or INFO to 233733 (BeFree). Both lines are free and confidential.</div>
       </div>
     `,
+    resources: [
+      { verb: "Watch", title: "What Schools Can Look For and Need to Know About Human Trafficking", source: "National Center on Safe Supportive Learning Environments", url: "https://vimeo.com/657572928/49d711f541",
+        note: "This video was made for school staff. As you watch, notice the warning signs and who to tell. If any of it is hard to watch, you can stop and talk with a trusted adult or use a hotline above." }
+    ],
     questions: [
       { q: "According to this training, who is responsible for investigating suspected human trafficking?", options: ["Any concerned citizen", "Law enforcement", "The victim's employer", "School administrators"], correct: 1, reread: "trafficking-intro" },
       { q: "Which of these could be a possible indicator of human trafficking?", options: ["Someone appears disconnected from family and community, with no clear explanation", "Someone takes regular lunch breaks", "Someone has a normal work schedule", "Someone talks openly about their weekend plans"], correct: 0, reread: "trafficking-behavior" },
@@ -469,6 +483,10 @@ const SECTIONS = [
         Strong workplace relationships are built through small, consistent actions: show up, listen, follow through, and treat every coworker's contribution with respect.
       </div>
     `,
+    resources: [
+      { verb: "Read", title: "How To Build Good Working Relationships at Work", source: "Indeed", url: "https://www.indeed.com/career-advice/starting-new-job/how-to-build-good-working-relationships",
+        note: "As you read, pick one tip to try during your first week." }
+    ],
     questions: [
       { q: "Which of these is a benefit of strong workplace relationships?", options: ["Increased productivity and job satisfaction", "Guaranteed promotions", "Lower pay", "Fewer work responsibilities"], correct: 0, reread: "relationships-intro" },
       { q: "Which of the following is one of the core elements of a good workplace relationship described in this training?", options: ["Competition", "Trust", "Avoidance", "Secrecy"], correct: 1, reread: "relationships-core" },
@@ -750,6 +768,7 @@ function renderContent() {
         <p class="attribution">${esc(sec.attribution)}</p>
         <div class="content-body">${sec.contentHtml}</div>
         ${sec.calloutHtml}
+        ${resourcesHtml(sec)}
         <div class="btn-row">
           <button class="btn-secondary" onclick="backToLanding()">&larr; Back to topics</button>
           <button class="btn-primary" onclick="goToQuiz()">I've read this &mdash; Start the quiz</button>
@@ -793,6 +812,7 @@ function renderReview() {
         <p class="attribution">${esc(sec.attribution)}</p>
         <div class="content-body">${sec.contentHtml}</div>
         ${sec.calloutHtml}
+        ${resourcesHtml(sec)}
         <div class="btn-row">
           <button class="btn-secondary" onclick="backToLanding()">&larr; Back to topics</button>
           <button class="btn-primary" onclick="startSection(${state.activeSectionIndex})">Retake Quiz</button>
@@ -800,6 +820,15 @@ function renderReview() {
       </div>
     </div>
   `;
+}
+
+function resourcesHtml(sec) {
+  if (!sec.resources) return "";
+  return `<div class="resources">
+    <h3>Also Required for This Topic</h3>
+    ${sec.resources.map(r => `
+      <p><strong>${esc(r.verb)}:</strong> <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a> (${esc(r.source)}, opens in a new tab)<br>${esc(r.note)}</p>`).join("")}
+  </div>`;
 }
 
 function stepperHtml(step) {
