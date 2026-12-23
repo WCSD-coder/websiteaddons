@@ -228,6 +228,14 @@
   .pass-pill.pass { background: var(--green); color: #fff; }
   .pass-pill.review { background: var(--gold); color: #fff; }
 
+  .q-result { font-size: 13.5px; font-weight: 700; }
+  .q-result.right { color: var(--green); }
+  .q-result.missed { color: var(--red); }
+  .btn-reread { background: #fff; color: var(--blue); border: 1px solid var(--blue); font-size: 13px; padding: 6px 12px; margin: 8px 6px 0 0; text-align: left; }
+  .reread-list { border-left: 5px solid var(--gold); background: var(--gold-light); border-radius: 5px; padding: 12px 15px; margin: 0 0 14px; font-size: 14px; }
+  .reread { box-shadow: 0 0 0 5px var(--gold-light); background: var(--gold-light); }
+  .reread:focus { outline: 2px solid var(--gold); outline-offset: 5px; }
+
   .error-msg { color: var(--red); font-size: 12.5px; margin-top: -8px; margin-bottom: 12px; display: none; }
   .footer-note { text-align: center; font-size: 12px; color: var(--gray); margin-top: 22px; }
 
@@ -269,6 +277,9 @@
    To add a future topic: push another object onto this array with the
    same shape (id, name, subtitle, attribution, contentHtml, calloutHtml,
    questions). Nothing else in the app needs to change.
+   Each question's "reread" is the id of the part of contentHtml or
+   calloutHtml that answers it. Missed questions send students there.
+   Parts that are not headings also need a data-label to name them.
    ========================================================================= */
 const SECTIONS = [
   {
@@ -277,35 +288,35 @@ const SECTIONS = [
     subtitle: "The five basic rights every young worker has on the job",
     attribution: "Adapted from materials published by the U.S. Equal Employment Opportunity Commission (EEOC)",
     contentHtml: `
-      <p>The laws enforced by the U.S. Equal Employment Opportunity Commission (EEOC) give you five basic rights at work. These rights apply whether you're full-time, part-time, seasonal, or temporary, and regardless of your citizenship or work authorization status. Nearly every employer with at least 15 employees, along with most unions and employment agencies, is covered.</p>
-      <h3>1. Work Free of Discrimination</h3>
+      <p id="rights-intro" data-label="Opening paragraph">The laws enforced by the U.S. Equal Employment Opportunity Commission (EEOC) give you five basic rights at work. These rights apply whether you're full-time, part-time, seasonal, or temporary, and regardless of your citizenship or work authorization status. Nearly every employer with at least 15 employees, along with most unions and employment agencies, is covered.</p>
+      <h3 id="rights-discrimination">1. Work Free of Discrimination</h3>
       <p>Your employer cannot make job decisions &mdash; including hiring, firing, promotions, training, wages, or benefits &mdash; because of your race, color, religion, sex (including pregnancy, sexual orientation, and transgender status), national origin, disability, genetic information, or age (if you're 40 or older).</p>
-      <h3>2. Work Free of Harassment</h3>
+      <h3 id="rights-harassment">2. Work Free of Harassment</h3>
       <p>You have the right to work in an environment free of harassment based on those same characteristics &mdash; race, color, religion, sex, national origin, disability, age 40+, or genetic information.</p>
-      <h3>3. Complain Without Punishment</h3>
+      <h3 id="rights-retaliation">3. Complain Without Punishment</h3>
       <p>You have the right to report discrimination you believe is illegal without your employer retaliating against you. Your employer cannot punish you, treat you differently, or harass you for reporting discrimination or helping someone else report it &mdash; even if the complaint turns out not to involve illegal conduct. This is your right to be protected from retaliation.</p>
-      <h3>4. Request Reasonable Workplace Changes</h3>
+      <h3 id="rights-changes">4. Request Reasonable Workplace Changes</h3>
       <p>You can request reasonable changes to your workplace because of your religious beliefs, a medical condition, or pregnancy, childbirth, or related medical conditions. Your employer doesn't have to grant every request, but should carefully consider each one and whether it would be possible.</p>
-      <h3>5. Keep Your Medical Information Private</h3>
+      <h3 id="rights-medical">5. Keep Your Medical Information Private</h3>
       <p>The law strictly limits what an employer can ask you about your health. You have the right to keep any genetic or medical information you share with your employer private. In general, your employer should not discuss it with others &mdash; there are only very limited exceptions.</p>
     `,
     calloutHtml: `
-      <div class="callout blue">
+      <div class="callout blue" id="rights-remember" data-label="Remember box">
         <span class="co-label">REMEMBER</span>
         You may have additional rights under other federal, state, or local laws, or your employer's own policies &mdash; for example, minimum wage and workplace safety protections. State and local laws may offer broader protection than federal law, especially at smaller employers. If you have questions, ask your employer for a copy of their policies or call the EEOC at 1-800-669-4000.
       </div>
     `,
     questions: [
-      { q: "Which of the following employees are protected by the laws EEOC enforces?", options: ["Only full-time citizens", "Full-time, part-time, seasonal, and temporary employees", "Only employees over 18", "Only employees with written contracts"], correct: 1 },
-      { q: "Generally, how many employees must a company have to be covered by the laws EEOC enforces?", options: ["At least 5", "At least 15", "At least 50", "At least 100"], correct: 1 },
-      { q: "Your employer refuses to promote you because of your religion. Which right does this violate?", options: ["The right to work free of harassment", "The right to keep medical information private", "The right to work free of discrimination", "The right to request workplace changes"], correct: 2 },
-      { q: "At what age are workers protected from age discrimination under EEOC law?", options: ["Under 18", "40 or older", "21 to 30", "All ages equally"], correct: 1 },
-      { q: "You report unfair treatment to HR. The next week your hours are cut as punishment. What right protects you?", options: ["The right to work free of discrimination", "The right to keep medical information private", "The right to be protected from retaliation", "The right to request reasonable workplace changes"], correct: 2 },
-      { q: "If you request a schedule change because of a medical condition, is your employer required to grant it?", options: ["Yes, always, no exceptions", "No, and they don't have to consider it at all", "No, but they should carefully consider the request", "Only after one year on the job"], correct: 2 },
-      { q: "What is generally true about medical information you share with your employer?", options: ["It can be freely discussed with coworkers", "It should be kept private, with very limited exceptions", "It becomes public record", "It can be shared with future employers"], correct: 1 },
-      { q: "Can you still be protected from retaliation even if your original complaint turns out not to involve illegal conduct?", options: ["No, protection only applies if you were correct", "Yes, as long as you complained in good faith", "Only if a lawyer filed the complaint for you", "No, retaliation protection does not exist"], correct: 1 },
-      { q: "If you believe you're experiencing unfair treatment not covered by federal law, what should you do first?", options: ["Assume nothing can be done", "Quit your job immediately", "Check state/local laws, your company's policies, or call the EEOC hotline", "Post about it on social media"], correct: 2 },
-      { q: "Which of these workers is still protected even without U.S. citizenship or work authorization status?", options: ["None of them", "Only permanent residents", "Applicants and employees, regardless of citizenship or work authorization status", "Only employees who have worked more than 5 years"], correct: 2 }
+      { q: "Which of the following employees are protected by the laws EEOC enforces?", options: ["Only full-time citizens", "Full-time, part-time, seasonal, and temporary employees", "Only employees over 18", "Only employees with written contracts"], correct: 1, reread: "rights-intro" },
+      { q: "Generally, how many employees must a company have to be covered by the laws EEOC enforces?", options: ["At least 5", "At least 15", "At least 50", "At least 100"], correct: 1, reread: "rights-intro" },
+      { q: "Your employer refuses to promote you because of your religion. Which right does this violate?", options: ["The right to work free of harassment", "The right to keep medical information private", "The right to work free of discrimination", "The right to request workplace changes"], correct: 2, reread: "rights-discrimination" },
+      { q: "At what age are workers protected from age discrimination under EEOC law?", options: ["Under 18", "40 or older", "21 to 30", "All ages equally"], correct: 1, reread: "rights-discrimination" },
+      { q: "You report unfair treatment to HR. The next week your hours are cut as punishment. What right protects you?", options: ["The right to work free of discrimination", "The right to keep medical information private", "The right to be protected from retaliation", "The right to request reasonable workplace changes"], correct: 2, reread: "rights-retaliation" },
+      { q: "If you request a schedule change because of a medical condition, is your employer required to grant it?", options: ["Yes, always, no exceptions", "No, and they don't have to consider it at all", "No, but they should carefully consider the request", "Only after one year on the job"], correct: 2, reread: "rights-changes" },
+      { q: "What is generally true about medical information you share with your employer?", options: ["It can be freely discussed with coworkers", "It should be kept private, with very limited exceptions", "It becomes public record", "It can be shared with future employers"], correct: 1, reread: "rights-medical" },
+      { q: "Can you still be protected from retaliation even if your original complaint turns out not to involve illegal conduct?", options: ["No, protection only applies if you were correct", "Yes, as long as you complained in good faith", "Only if a lawyer filed the complaint for you", "No, retaliation protection does not exist"], correct: 1, reread: "rights-retaliation" },
+      { q: "If you believe you're experiencing unfair treatment not covered by federal law, what should you do first?", options: ["Assume nothing can be done", "Quit your job immediately", "Check state/local laws, your company's policies, or call the EEOC hotline", "Post about it on social media"], correct: 2, reread: "rights-remember" },
+      { q: "Which of these workers is still protected even without U.S. citizenship or work authorization status?", options: ["None of them", "Only permanent residents", "Applicants and employees, regardless of citizenship or work authorization status", "Only employees who have worked more than 5 years"], correct: 2, reread: "rights-intro" }
     ]
   },
   {
@@ -314,11 +325,11 @@ const SECTIONS = [
     subtitle: "How to recognize illegal harassment and what to do about it",
     attribution: "Adapted from materials published by the U.S. Equal Employment Opportunity Commission (EEOC)",
     contentHtml: `
-      <p>Workplace harassment based on race, color, national origin, sex, religion, disability, age (40 or older), or genetic information is illegal. You're also protected from being harassed or punished because you &mdash; or someone close to you, like a relative or close friend &mdash; complains about harassment. This is your right to be protected from retaliation.</p>
+      <p id="harassment-intro" data-label="Opening paragraphs">Workplace harassment based on race, color, national origin, sex, religion, disability, age (40 or older), or genetic information is illegal. You're also protected from being harassed or punished because you &mdash; or someone close to you, like a relative or close friend &mdash; complains about harassment. This is your right to be protected from retaliation.</p>
       <p>Harassment can be verbal, physical, or visual, and it can happen on or off the job site. The harasser could be a manager, a manager in another area, a coworker, or others in your workplace, such as clients or customers. In general, teasing, casual comments, or single instances of inappropriate conduct are not illegal &mdash; for behavior to count as illegal harassment, it must be unwelcome, and it must be severe (very serious) or pervasive (happening frequently). Inappropriate behavior is also illegal if it results in your employer making an employment decision about you, such as refusing to promote you or demoting you.</p>
-      <h3>Harassment Doesn't Always Look Obvious</h3>
+      <h3 id="harassment-signs">Harassment Doesn't Always Look Obvious</h3>
       <p>Unwelcome sexual attention does not require physical contact or an explicit demand to count as harassment &mdash; repeated comments, unwanted messages, or someone "accidentally" showing up where you are can be enough. And if a supervisor dismisses a complaint or laughs it off, that does not excuse the employer's responsibility to stop the harassment.</p>
-      <h3>Real Examples from Student Interns</h3>
+      <h3 id="harassment-examples">Real Examples from Student Interns</h3>
       <ul>
         <li><strong>Luisa</strong>, a marketing intern, is offered a ride home by her supervisor, who then asks her out. When she says she'd rather keep things professional, he removes her from her shifts and her project the next day &mdash; this is sexual harassment, and the retaliation that followed is illegal too.</li>
         <li><strong>Marcus</strong>, who stocks shelves at a grocery store, is repeatedly called "the foreigner" by a coworker mocking his accent in front of customers &mdash; this is harassment based on national origin.</li>
@@ -326,26 +337,26 @@ const SECTIONS = [
         <li><strong>Devon</strong>, who has a learning disability, is mocked by a coworker for how he reads order tickets. His supervisor laughs it off as the coworker "just messing around" &mdash; this is disability harassment, and the supervisor's inaction doesn't excuse the employer.</li>
         <li><strong>Amara</strong>, 16, works at a movie theater where an older coworker comments on her age, messages her outside of work, and keeps "accidentally" running into her near her locker &mdash; this is sexual harassment, even though nothing has "happened" yet.</li>
       </ul>
-      <h3>What To Do</h3>
+      <h3 id="harassment-action">What To Do</h3>
       <p>Take steps early, before harassment becomes severe or pervasive. Tell the harasser you find their behavior unwelcome, if you feel comfortable doing so. If you don't feel comfortable confronting them, or the harassment doesn't stop, tell your employer, your parents, another trusted adult, or the EEOC. Find out if your company has a harassment policy and who is responsible for handling it &mdash; once your employer knows, they're responsible for correcting the situation. If you don't promptly report workplace harassment, it may affect your rights.</p>
     `,
     calloutHtml: `
-      <div class="callout gold">
+      <div class="callout gold" id="harassment-interns" data-label="Important: WBL Interns box">
         <span class="co-label">IMPORTANT &mdash; WBL INTERNS</span>
         Report harassment to your employer <strong>and</strong> your WCSD internship instructor right away. Waiting to report can affect your rights, and your instructor can help you navigate the situation safely.
       </div>
     `,
     questions: [
-      { q: "Which of these is protected against workplace harassment under EEOC law?", options: ["Only race and color", "Race, color, national origin, sex, religion, disability, age 40+, and genetic information", "Only sex-based harassment", "Only harassment by managers"], correct: 1 },
-      { q: "Who can be considered a harasser under these laws?", options: ["Only your direct manager", "Only coworkers", "A manager, coworker, client, or customer", "Only people outside the company"], correct: 2 },
-      { q: "For inappropriate behavior to count as illegal harassment, it generally must be:", options: ["Reported in writing", "Severe or pervasive", "Witnessed by a manager", "Repeated at least 10 times"], correct: 1 },
-      { q: "If harassment results in a negative job action, like being demoted or cut from the schedule, this is:", options: ["Unrelated to harassment law", "Still potentially illegal harassment", "Only illegal if it happens twice", "Only illegal for adult employees"], correct: 1 },
-      { q: "As a WBL intern, if harassment continues after you've addressed it, who should you tell in addition to your employer?", options: ["No one else needs to know", "Your WCSD internship coordinator/instructor", "Only your friends", "Nobody, it's not their concern"], correct: 1 },
-      { q: "In the training example, a supervisor removed an intern from her shifts the day after she declined his invitation to dinner. This is an example of:", options: ["A normal scheduling decision", "Likely illegal retaliation", "A performance issue", "A misunderstanding that doesn't need reporting"], correct: 1 },
-      { q: "Why is it important to report harassment promptly?", options: ["It isn't important, you can wait as long as you want", "Delaying a report may affect your rights", "Reporting late gets you a bigger settlement", "Only adults need to report promptly"], correct: 1 },
-      { q: "In Devon's example, his supervisor laughed off the harassment as the coworker \"just messing around.\" What does this mean for the employer?", options: ["The employer is off the hook since the supervisor didn't take it seriously", "The employer's responsibility to stop the harassment still applies", "It means it wasn't really harassment", "Devon should have laughed along too"], correct: 1 },
-      { q: "Which statement is true about unwelcome sexual attention and harassment?", options: ["It always requires physical touching to count as harassment", "It can count as harassment even without physical contact or an explicit demand", "It only counts as harassment if a manager witnesses it", "It only applies to adult employees"], correct: 1 },
-      { q: "Before you're harassed, it's a good idea to find out whether your company has a policy that tells you:", options: ["The company dress code", "Who is responsible for handling harassment complaints", "How much overtime pay you'll receive", "The company's holiday schedule"], correct: 1 }
+      { q: "Which of these is protected against workplace harassment under EEOC law?", options: ["Only race and color", "Race, color, national origin, sex, religion, disability, age 40+, and genetic information", "Only sex-based harassment", "Only harassment by managers"], correct: 1, reread: "harassment-intro" },
+      { q: "Who can be considered a harasser under these laws?", options: ["Only your direct manager", "Only coworkers", "A manager, coworker, client, or customer", "Only people outside the company"], correct: 2, reread: "harassment-intro" },
+      { q: "For inappropriate behavior to count as illegal harassment, it generally must be:", options: ["Reported in writing", "Severe or pervasive", "Witnessed by a manager", "Repeated at least 10 times"], correct: 1, reread: "harassment-intro" },
+      { q: "If harassment results in a negative job action, like being demoted or cut from the schedule, this is:", options: ["Unrelated to harassment law", "Still potentially illegal harassment", "Only illegal if it happens twice", "Only illegal for adult employees"], correct: 1, reread: "harassment-intro" },
+      { q: "As a WBL intern, if harassment continues after you've addressed it, who should you tell in addition to your employer?", options: ["No one else needs to know", "Your WCSD internship coordinator/instructor", "Only your friends", "Nobody, it's not their concern"], correct: 1, reread: "harassment-interns" },
+      { q: "In the training example, a supervisor removed an intern from her shifts the day after she declined his invitation to dinner. This is an example of:", options: ["A normal scheduling decision", "Likely illegal retaliation", "A performance issue", "A misunderstanding that doesn't need reporting"], correct: 1, reread: "harassment-examples" },
+      { q: "Why is it important to report harassment promptly?", options: ["It isn't important, you can wait as long as you want", "Delaying a report may affect your rights", "Reporting late gets you a bigger settlement", "Only adults need to report promptly"], correct: 1, reread: "harassment-action" },
+      { q: "In Devon's example, his supervisor laughed off the harassment as the coworker \"just messing around.\" What does this mean for the employer?", options: ["The employer is off the hook since the supervisor didn't take it seriously", "The employer's responsibility to stop the harassment still applies", "It means it wasn't really harassment", "Devon should have laughed along too"], correct: 1, reread: "harassment-examples" },
+      { q: "Which statement is true about unwelcome sexual attention and harassment?", options: ["It always requires physical touching to count as harassment", "It can count as harassment even without physical contact or an explicit demand", "It only counts as harassment if a manager witnesses it", "It only applies to adult employees"], correct: 1, reread: "harassment-signs" },
+      { q: "Before you're harassed, it's a good idea to find out whether your company has a policy that tells you:", options: ["The company dress code", "Who is responsible for handling harassment complaints", "How much overtime pay you'll receive", "The company's holiday schedule"], correct: 1, reread: "harassment-action" }
     ]
   },
   {
@@ -354,15 +365,15 @@ const SECTIONS = [
     subtitle: "How predators build trust before causing harm, and how to spot it",
     attribution: "Adapted from materials published by RAINN, the Rape, Abuse & Incest National Network",
     contentHtml: `
-      <h3>What Grooming Is</h3>
+      <h3 id="grooming-definition">What Grooming Is</h3>
       <p>Grooming is the deliberate act of building trust with a child, teen, or at-risk adult for the purpose of exploiting them sexually. It typically starts with friendship, mentorship, or kindness that gradually turns into manipulation and control. Grooming is a process, not a one-time event &mdash; it's perpetrated over weeks, months, or years, and often extends to the victim's family and community so the abuser can build trust with anyone who might interfere. The damage is real and lasting: long-term manipulation, eventual abuse, and the survivor's later realization that someone they trusted exploited them.</p>
-      <h3>Who Is At Risk</h3>
+      <h3 id="grooming-risk">Who Is At Risk</h3>
       <p>Grooming can happen to anyone, but two groups face the highest risk. <strong>Children</strong> are still developing their understanding of boundaries and trust, are often taught to obey adults without question, and can easily confuse attention with genuine affection. <strong>At-risk adults</strong> &mdash; people who rely on others for care, support, or resources, such as someone with a disability or someone facing financial or housing instability &mdash; can be targeted by someone who controls their resources, support, or safety, including through a caregiver, employer, or partner relationship.</p>
-      <h3>What Grooming Looks Like</h3>
+      <h3 id="grooming-tactics">What Grooming Looks Like</h3>
       <p>Grooming commonly combines three tactics. <strong>Physical grooming</strong> starts with "accidental" touches that gradually escalate &mdash; tickling, wrestling, hugging &mdash; before becoming sexual. <strong>Psychological grooming</strong> uses gifts, special attention, secret communication, and guilt, and often exploits power differences like age, size, or status. <strong>Community grooming</strong> is how an abuser builds a "good person" reputation with the victim's family, friends, and community to avoid detection and clear the way to commit abuse. Perpetrators can be anyone &mdash; acquaintances, coworkers, coaches, or people in positions of trust and authority, like a supervisor or mentor.</p>
-      <h3>Age Gaps and the Law</h3>
+      <h3 id="grooming-age">Age Gaps and the Law</h3>
       <p>Age alone doesn't make someone a predator, and it doesn't automatically make a relationship abusive. The concern arises when someone uses their age, authority, or life experience to exploit a person's developmental stage for their own gratification. A legal age of consent does not by itself make a relationship safe &mdash; grooming and exploitation often begin long before someone reaches that age, and at-risk adults can be manipulated regardless of their legal status. The real issue is power and exploitation, not just age or legality. Non-abusive relationships are rooted in mutual respect and freely given consent.</p>
-      <h3>Red Flags to Watch For</h3>
+      <h3 id="grooming-flags">Red Flags to Watch For</h3>
       <ul>
         <li><strong>Isolating:</strong> persistent attempts to be alone with you, or discouraging other adults from being involved.</li>
         <li><strong>Secrecy:</strong> asking you to keep things private, using private texts or DMs, or normalizing lying to others.</li>
@@ -370,7 +381,7 @@ const SECTIONS = [
         <li><strong>Special treatment:</strong> favoritism, unexplained gifts or favors, or compliments about your body or appearance.</li>
         <li><strong>Role creep:</strong> someone inserting themselves into your life in ways that go far beyond what's expected of their actual role.</li>
       </ul>
-      <h3>What To Do If You Notice These Signs</h3>
+      <h3 id="grooming-action">What To Do If You Notice These Signs</h3>
       <p>Trust your intuition &mdash; you don't need to be certain something is wrong to speak up. If it's safe to do so, address the behavior directly and clearly. Keep a record of what happened, with dates, names, and details, and save any evidence like texts or messages. Report your concerns promptly to a trusted adult or your WCSD internship instructor &mdash; you don't need to investigate or confirm anything first; that's the job of the people you report to. Never confront a suspected abuser if you feel unsafe doing so.</p>
     `,
     calloutHtml: `
@@ -380,16 +391,16 @@ const SECTIONS = [
       </div>
     `,
     questions: [
-      { q: "Grooming is best described as:", options: ["A single inappropriate comment", "A deliberate, gradual process of building trust to enable sexual abuse", "A type of workplace training", "A background check process"], correct: 1 },
-      { q: "Grooming typically unfolds:", options: ["In a single conversation", "Over weeks, months, or years", "Only through text messages", "Only between strangers"], correct: 1 },
-      { q: "\"Community grooming\" refers to:", options: ["Group therapy sessions", "An abuser building a trusted reputation with family, friends, and community to avoid suspicion", "A community service requirement", "A type of team-building event"], correct: 1 },
-      { q: "Which relationship dynamic can create a higher risk for grooming?", options: ["Peer-to-peer friendships only", "Power imbalances, such as supervisor and intern", "Relationships between family members only", "None, grooming risk is random"], correct: 1 },
-      { q: "Which of the following is a red flag for grooming behavior?", options: ["A supervisor treats all interns the same", "Someone repeatedly asks to be alone with you and asks you to keep it secret", "A coworker says hello in the morning", "A manager gives clear, public feedback to the whole team"], correct: 1 },
-      { q: "Does a legal age of consent alone guarantee a relationship isn't exploitative?", options: ["Yes, if it's legal it's automatically fine", "No, power and exploitation matter beyond just legal age", "Age of consent doesn't apply to grooming at all", "Only law enforcement can decide this, age is irrelevant"], correct: 1 },
-      { q: "If an adult at your workplace gives you gifts, texts you privately, and asks you to keep it secret from your parents or supervisor, you should:", options: ["Assume it's normal mentorship", "Recognize these as warning signs and tell a trusted adult", "Keep the secret so you don't seem ungrateful", "Wait to see if it gets worse before saying anything"], correct: 1 },
-      { q: "When reporting suspected grooming, experts recommend that you:", options: ["Investigate and confirm it's true before reporting", "Report your concerns promptly, without trying to investigate first", "Only report if you have video evidence", "Handle it privately without telling anyone"], correct: 1 },
-      { q: "Besides children, which other group is highlighted as being at high risk for grooming?", options: ["Coworkers of the same age", "At-risk adults, such as those who depend on others for care or support", "Only people who live alone", "Only people over age 65"], correct: 1 },
-      { q: "What is a recommended first step for documenting a concern about possible grooming?", options: ["Post about it on social media", "Keep a record with dates, names, and details", "Wait a year to see if it happens again", "Confront the person publicly"], correct: 1 }
+      { q: "Grooming is best described as:", options: ["A single inappropriate comment", "A deliberate, gradual process of building trust to enable sexual abuse", "A type of workplace training", "A background check process"], correct: 1, reread: "grooming-definition" },
+      { q: "Grooming typically unfolds:", options: ["In a single conversation", "Over weeks, months, or years", "Only through text messages", "Only between strangers"], correct: 1, reread: "grooming-definition" },
+      { q: "\"Community grooming\" refers to:", options: ["Group therapy sessions", "An abuser building a trusted reputation with family, friends, and community to avoid suspicion", "A community service requirement", "A type of team-building event"], correct: 1, reread: "grooming-tactics" },
+      { q: "Which relationship dynamic can create a higher risk for grooming?", options: ["Peer-to-peer friendships only", "Power imbalances, such as supervisor and intern", "Relationships between family members only", "None, grooming risk is random"], correct: 1, reread: "grooming-tactics" },
+      { q: "Which of the following is a red flag for grooming behavior?", options: ["A supervisor treats all interns the same", "Someone repeatedly asks to be alone with you and asks you to keep it secret", "A coworker says hello in the morning", "A manager gives clear, public feedback to the whole team"], correct: 1, reread: "grooming-flags" },
+      { q: "Does a legal age of consent alone guarantee a relationship isn't exploitative?", options: ["Yes, if it's legal it's automatically fine", "No, power and exploitation matter beyond just legal age", "Age of consent doesn't apply to grooming at all", "Only law enforcement can decide this, age is irrelevant"], correct: 1, reread: "grooming-age" },
+      { q: "If an adult at your workplace gives you gifts, texts you privately, and asks you to keep it secret from your parents or supervisor, you should:", options: ["Assume it's normal mentorship", "Recognize these as warning signs and tell a trusted adult", "Keep the secret so you don't seem ungrateful", "Wait to see if it gets worse before saying anything"], correct: 1, reread: "grooming-flags" },
+      { q: "When reporting suspected grooming, experts recommend that you:", options: ["Investigate and confirm it's true before reporting", "Report your concerns promptly, without trying to investigate first", "Only report if you have video evidence", "Handle it privately without telling anyone"], correct: 1, reread: "grooming-action" },
+      { q: "Besides children, which other group is highlighted as being at high risk for grooming?", options: ["Coworkers of the same age", "At-risk adults, such as those who depend on others for care or support", "Only people who live alone", "Only people over age 65"], correct: 1, reread: "grooming-risk" },
+      { q: "What is a recommended first step for documenting a concern about possible grooming?", options: ["Post about it on social media", "Keep a record with dates, names, and details", "Wait a year to see if it happens again", "Confront the person publicly"], correct: 1, reread: "grooming-action" }
     ]
   },
   {
@@ -398,18 +409,18 @@ const SECTIONS = [
     subtitle: "Common indicators and how to report suspected trafficking safely",
     attribution: "Adapted from materials published by the U.S. Department of Homeland Security's Blue Campaign",
     contentHtml: `
-      <p>Human trafficking can affect anyone, and everyone has a role to play in spotting it. Not all indicators are present in every trafficking situation, and the presence or absence of any one sign is not proof by itself &mdash; investigating suspected cases is the job of law enforcement. Knowing the common indicators helps you recognize when something may be wrong and get the right people involved.</p>
-      <h3>Behavioral Indicators</h3>
+      <p id="trafficking-intro" data-label="Opening paragraph">Human trafficking can affect anyone, and everyone has a role to play in spotting it. Not all indicators are present in every trafficking situation, and the presence or absence of any one sign is not proof by itself &mdash; investigating suspected cases is the job of law enforcement. Knowing the common indicators helps you recognize when something may be wrong and get the right people involved.</p>
+      <h3 id="trafficking-behavior">Behavioral Indicators</h3>
       <p>Watch for signs like someone appearing disconnected from family, friends, or community with no clear explanation; a child who has suddenly stopped attending school; a sudden or dramatic change in someone's behavior; or someone who seems disoriented, confused, fearful, timid, or submissive. Also notice whether the person appears to be coached on what to say, or is often in the company of someone they defer to &mdash; someone who seems to control where they go or who they talk to.</p>
-      <h3>Physical and Living-Condition Indicators</h3>
+      <h3 id="trafficking-physical">Physical and Living-Condition Indicators</h3>
       <p>Physical signs can include bruises in various stages of healing, or signs of being denied food, water, sleep, or medical care. Living-condition indicators include unsuitable or unstable living conditions, a lack of personal possessions, and restricted freedom of movement &mdash; for example, the person cannot freely leave where they live, or unreasonable security measures are in place.</p>
-      <h3>A Note on Minors</h3>
+      <h3 id="trafficking-minors">A Note on Minors</h3>
       <p>One indicator deserves special attention: whether a juvenile is engaged in commercial sex acts. If a minor is involved in commercial sex, that alone is treated as a trafficking indicator under federal law, regardless of whether force, fraud, or coercion is visible.</p>
-      <p>If you suspect trafficking, never confront the suspected trafficker or alert the victim to your suspicions &mdash; your safety and theirs comes first. Instead, report what you noticed to law enforcement or one of the hotlines below.</p>
-      <p>The National Human Trafficking Hotline is not a law enforcement agency itself &mdash; it's operated by Polaris Project, a nonprofit organization that receives federal funding. Calling it won't automatically involve police, but the hotline can connect you with law enforcement, victim services, and other local resources when needed.</p>
+      <p id="trafficking-reporting" data-label="Reporting safely paragraph">If you suspect trafficking, never confront the suspected trafficker or alert the victim to your suspicions &mdash; your safety and theirs comes first. Instead, report what you noticed to law enforcement or one of the hotlines below.</p>
+      <p id="trafficking-hotline" data-label="About the National Human Trafficking Hotline paragraph">The National Human Trafficking Hotline is not a law enforcement agency itself &mdash; it's operated by Polaris Project, a nonprofit organization that receives federal funding. Calling it won't automatically involve police, but the hotline can connect you with law enforcement, victim services, and other local resources when needed.</p>
     `,
     calloutHtml: `
-      <div class="stat-box">
+      <div class="stat-box" id="trafficking-numbers" data-label="Hotline numbers box">
         <div class="stat-label">ICE HSI Tip Line &middot; 24/7</div>
         <div class="stat-num">1-866-347-2423</div>
         <div class="stat-label">National Human Trafficking Hotline &middot; 24/7</div>
@@ -418,16 +429,16 @@ const SECTIONS = [
       </div>
     `,
     questions: [
-      { q: "According to this training, who is responsible for investigating suspected human trafficking?", options: ["Any concerned citizen", "Law enforcement", "The victim's employer", "School administrators"], correct: 1 },
-      { q: "Which of these could be a possible indicator of human trafficking?", options: ["Someone appears disconnected from family and community, with no clear explanation", "Someone takes regular lunch breaks", "Someone has a normal work schedule", "Someone talks openly about their weekend plans"], correct: 0 },
-      { q: "Which physical sign might indicate possible trafficking or abuse?", options: ["A neat uniform", "Bruises in various stages of healing", "New shoes", "A confident handshake"], correct: 1 },
-      { q: "If you suspect someone is being trafficked, what should you do?", options: ["Confront the suspected trafficker directly", "Alert the victim to your suspicions immediately", "Avoid direct confrontation and report to law enforcement or a hotline", "Do nothing since it's not your business"], correct: 2 },
-      { q: "What is the number for the ICE Homeland Security Investigations Tip Line?", options: ["1-800-669-4000", "1-866-347-2423", "911", "1-888-373-7888"], correct: 1 },
-      { q: "What is the National Human Trafficking Hotline number?", options: ["1-866-347-2423", "1-888-373-7888", "1-800-656-4673", "211"], correct: 1 },
-      { q: "Is the National Human Trafficking Hotline a law enforcement agency?", options: ["Yes, it's run by the FBI", "No, it's operated by a federally funded nongovernmental organization", "Yes, it's run by ICE", "No, it's run by a private company with no funding"], correct: 1 },
-      { q: "Why is your safety emphasized when reporting suspected trafficking?", options: ["It isn't important", "Confronting a trafficker directly could endanger you and the victim", "Reporting is illegal", "You should always intervene physically"], correct: 1 },
-      { q: "If a minor is engaged in commercial sex acts, this is:", options: ["Never considered a trafficking indicator", "Treated as a trafficking indicator under federal law, regardless of visible force or coercion", "Only a concern if the minor asks for help", "Not something you should ever report"], correct: 1 },
-      { q: "Which of these is a living-condition indicator of possible trafficking?", options: ["A stable address and lots of personal belongings", "Restricted freedom of movement and a lack of personal possessions", "A regular daily schedule", "Living with family members"], correct: 1 }
+      { q: "According to this training, who is responsible for investigating suspected human trafficking?", options: ["Any concerned citizen", "Law enforcement", "The victim's employer", "School administrators"], correct: 1, reread: "trafficking-intro" },
+      { q: "Which of these could be a possible indicator of human trafficking?", options: ["Someone appears disconnected from family and community, with no clear explanation", "Someone takes regular lunch breaks", "Someone has a normal work schedule", "Someone talks openly about their weekend plans"], correct: 0, reread: "trafficking-behavior" },
+      { q: "Which physical sign might indicate possible trafficking or abuse?", options: ["A neat uniform", "Bruises in various stages of healing", "New shoes", "A confident handshake"], correct: 1, reread: "trafficking-physical" },
+      { q: "If you suspect someone is being trafficked, what should you do?", options: ["Confront the suspected trafficker directly", "Alert the victim to your suspicions immediately", "Avoid direct confrontation and report to law enforcement or a hotline", "Do nothing since it's not your business"], correct: 2, reread: "trafficking-reporting" },
+      { q: "What is the number for the ICE Homeland Security Investigations Tip Line?", options: ["1-800-669-4000", "1-866-347-2423", "911", "1-888-373-7888"], correct: 1, reread: "trafficking-numbers" },
+      { q: "What is the National Human Trafficking Hotline number?", options: ["1-866-347-2423", "1-888-373-7888", "1-800-656-4673", "211"], correct: 1, reread: "trafficking-numbers" },
+      { q: "Is the National Human Trafficking Hotline a law enforcement agency?", options: ["Yes, it's run by the FBI", "No, it's operated by a federally funded nongovernmental organization", "Yes, it's run by ICE", "No, it's run by a private company with no funding"], correct: 1, reread: "trafficking-hotline" },
+      { q: "Why is your safety emphasized when reporting suspected trafficking?", options: ["It isn't important", "Confronting a trafficker directly could endanger you and the victim", "Reporting is illegal", "You should always intervene physically"], correct: 1, reread: "trafficking-reporting" },
+      { q: "If a minor is engaged in commercial sex acts, this is:", options: ["Never considered a trafficking indicator", "Treated as a trafficking indicator under federal law, regardless of visible force or coercion", "Only a concern if the minor asks for help", "Not something you should ever report"], correct: 1, reread: "trafficking-minors" },
+      { q: "Which of these is a living-condition indicator of possible trafficking?", options: ["A stable address and lots of personal belongings", "Restricted freedom of movement and a lack of personal possessions", "A regular daily schedule", "Living with family members"], correct: 1, reread: "trafficking-physical" }
     ]
   },
   {
@@ -436,10 +447,10 @@ const SECTIONS = [
     subtitle: "Practical habits that build trust and set you up for success",
     attribution: "Adapted from materials published by Indeed.com",
     contentHtml: `
-      <p>Positive relationships with coworkers are a major part of career success. Employees with strong workplace relationships report higher job satisfaction, better productivity, and more support when things get stressful &mdash; along with higher retention and more comfort in meetings and presentations. All of this matters during your internship and beyond.</p>
-      <h3>Core Elements</h3>
+      <p id="relationships-intro" data-label="Opening paragraph">Positive relationships with coworkers are a major part of career success. Employees with strong workplace relationships report higher job satisfaction, better productivity, and more support when things get stressful &mdash; along with higher retention and more comfort in meetings and presentations. All of this matters during your internship and beyond.</p>
+      <h3 id="relationships-core">Core Elements</h3>
       <p>Good workplace relationships tend to share a few key elements: <strong>trust</strong> &mdash; the ability to rely on your coworkers; <strong>acceptance</strong> &mdash; understanding one another's role; being a reliable <strong>team member</strong> who does their fair share and gives credit where it's due; and <strong>open communication</strong> &mdash; asking questions and getting to know your coworkers.</p>
-      <h3>Know Yourself First</h3>
+      <h3 id="relationships-self">Know Yourself First</h3>
       <p>Before you can build strong relationships with others, it helps to understand your own emotional intelligence:</p>
       <ul>
         <li><strong>Self-awareness:</strong> knowing your own needs and wants in your career and relationships.</li>
@@ -447,9 +458,9 @@ const SECTIONS = [
         <li><strong>Empathy:</strong> understanding and relating to someone else's situation.</li>
         <li><strong>Social skills:</strong> teamwork, communication, conflict resolution, and problem-solving.</li>
       </ul>
-      <h3>Practical Habits</h3>
+      <h3 id="relationships-habits">Practical Habits</h3>
       <p>In practice, this looks like asking questions and genuinely listening &mdash; giving coworkers the chance to share before you do, which builds your reputation as a good communicator. It means offering help when a coworker is overwhelmed, and being willing to ask for help yourself; relationships involve both give and take. It also means appreciating that every coworker's role comes with different goals and pressures, rather than jumping to blame when something goes wrong.</p>
-      <h3>Follow Through</h3>
+      <h3 id="relationships-follow">Follow Through</h3>
       <p>Two habits matter more than almost anything else: keeping your commitments, so people know they can rely on you (and being realistic when you can't, rather than overpromising), and being present &mdash; putting away distractions like your phone and giving your full attention to the people and tasks in front of you.</p>
     `,
     calloutHtml: `
@@ -459,16 +470,16 @@ const SECTIONS = [
       </div>
     `,
     questions: [
-      { q: "Which of these is a benefit of strong workplace relationships?", options: ["Increased productivity and job satisfaction", "Guaranteed promotions", "Lower pay", "Fewer work responsibilities"], correct: 0 },
-      { q: "Which of the following is one of the core elements of a good workplace relationship described in this training?", options: ["Competition", "Trust", "Avoidance", "Secrecy"], correct: 1 },
-      { q: "Being a good team member includes:", options: ["Taking credit for others' work", "Doing your fair share and giving credit when it's due", "Avoiding group projects", "Only helping when asked directly"], correct: 1 },
-      { q: "Self-awareness, self-regulation, empathy, and social skills are all part of:", options: ["Emotional intelligence", "A job application", "A performance review", "A company handbook"], correct: 0 },
-      { q: "Which is a practical way to build relationships with coworkers, according to this training?", options: ["Avoid asking personal questions", "Ask questions and actively listen", "Only talk about yourself", "Multitask during conversations"], correct: 1 },
-      { q: "Offering to help a struggling coworker demonstrates:", options: ["Weakness", "Trust and reliability", "Poor time management", "Favoritism"], correct: 1 },
-      { q: "Why is it useful to appreciate each coworker's role, even in a different department?", options: ["It helps you place blame more easily", "It helps you understand different goals and avoid unnecessary conflict", "It's not useful", "It only matters for managers"], correct: 1 },
-      { q: "What does \"keeping your commitments\" build in the workplace?", options: ["Trust", "Competition", "Distance", "Confusion"], correct: 0 },
-      { q: "Which of these is an example of \"being present\" at work?", options: ["Checking your phone during a meeting", "Paying full attention to the people and tasks in front of you", "Working on other tasks while someone is talking to you", "Skipping team meetings"], correct: 1 },
-      { q: "Which emotional intelligence component means managing your emotions and reactions with long-term goals in mind?", options: ["Empathy", "Self-regulation", "Social skills", "Self-awareness"], correct: 1 }
+      { q: "Which of these is a benefit of strong workplace relationships?", options: ["Increased productivity and job satisfaction", "Guaranteed promotions", "Lower pay", "Fewer work responsibilities"], correct: 0, reread: "relationships-intro" },
+      { q: "Which of the following is one of the core elements of a good workplace relationship described in this training?", options: ["Competition", "Trust", "Avoidance", "Secrecy"], correct: 1, reread: "relationships-core" },
+      { q: "Being a good team member includes:", options: ["Taking credit for others' work", "Doing your fair share and giving credit when it's due", "Avoiding group projects", "Only helping when asked directly"], correct: 1, reread: "relationships-core" },
+      { q: "Self-awareness, self-regulation, empathy, and social skills are all part of:", options: ["Emotional intelligence", "A job application", "A performance review", "A company handbook"], correct: 0, reread: "relationships-self" },
+      { q: "Which is a practical way to build relationships with coworkers, according to this training?", options: ["Avoid asking personal questions", "Ask questions and actively listen", "Only talk about yourself", "Multitask during conversations"], correct: 1, reread: "relationships-habits" },
+      { q: "Offering to help a struggling coworker demonstrates:", options: ["Weakness", "Trust and reliability", "Poor time management", "Favoritism"], correct: 1, reread: "relationships-habits" },
+      { q: "Why is it useful to appreciate each coworker's role, even in a different department?", options: ["It helps you place blame more easily", "It helps you understand different goals and avoid unnecessary conflict", "It's not useful", "It only matters for managers"], correct: 1, reread: "relationships-habits" },
+      { q: "What does \"keeping your commitments\" build in the workplace?", options: ["Trust", "Competition", "Distance", "Confusion"], correct: 0, reread: "relationships-follow" },
+      { q: "Which of these is an example of \"being present\" at work?", options: ["Checking your phone during a meeting", "Paying full attention to the people and tasks in front of you", "Working on other tasks while someone is talking to you", "Skipping team meetings"], correct: 1, reread: "relationships-follow" },
+      { q: "Which emotional intelligence component means managing your emotions and reactions with long-term goals in mind?", options: ["Empathy", "Self-regulation", "Social skills", "Self-awareness"], correct: 1, reread: "relationships-self" }
     ]
   }
 ];
@@ -510,7 +521,8 @@ const state = {
   mastered: saved ? saved.mastered : SECTIONS.map(() => false),
   activeQuiz: null,
   answers: null,
-  lastScore: null
+  lastScore: null,
+  missed: null // { sectionIndex, parts } from the latest failed try
 };
 
 const root = document.getElementById("appRoot");
@@ -535,8 +547,25 @@ function buildShuffledQuiz(sec) {
     const order = shuffle(q.options.map((_, i) => i));
     const options = order.map(i => q.options[i]);
     const correct = order.indexOf(q.correct);
-    return { q: q.q, options, correct };
+    return { q: q.q, options, correct, reread: q.reread };
   });
+}
+
+/* Parts of a topic's reading that answer the questions missed on the latest try */
+function missedParts(sectionIndex) {
+  return state.missed && state.missed.sectionIndex === sectionIndex ? state.missed.parts : [];
+}
+
+function partLabel(sec, id) {
+  const tpl = document.createElement("template");
+  tpl.innerHTML = sec.contentHtml + sec.calloutHtml;
+  const el = tpl.content.getElementById(id);
+  return el ? (el.dataset.label || el.textContent) : "";
+}
+
+function rereadButtonHtml(sec, id) {
+  const label = id ? partLabel(sec, id) : "";
+  return label ? `<button class="btn-reread" onclick="rereadPart('${id}')">Reread: ${esc(label)}</button>` : "";
 }
 
 function isUnlocked(i) { return i === 0 || state.mastered[i - 1]; }
@@ -662,6 +691,7 @@ function reviewSection(index) {
    ========================================================================= */
 function renderContent() {
   const sec = SECTIONS[state.activeSectionIndex];
+  const missed = missedParts(state.activeSectionIndex);
   root.innerHTML = `
     <div class="banner">${esc(sec.name)}</div>
     <div class="card" style="border-top:none; border-radius:0 0 8px 8px;">
@@ -669,6 +699,11 @@ function renderContent() {
         ${overallProgressHtml()}
         ${stepperHtml("content")}
         ${saveNoteHtml()}
+        ${missed.length ? `
+        <div class="reread-list">
+          <strong>Reread these parts before you try the quiz again.</strong> They are highlighted below.
+          <div>${missed.map(id => rereadButtonHtml(sec, id)).join("")}</div>
+        </div>` : ""}
         <p class="attribution">${esc(sec.attribution)}</p>
         <div class="content-body">${sec.contentHtml}</div>
         ${sec.calloutHtml}
@@ -679,6 +714,28 @@ function renderContent() {
       </div>
     </div>
   `;
+  missed.forEach(highlightPart);
+}
+
+/* Highlights a part of the reading. A heading or opening paragraph also
+   covers what follows it, up to the next part. */
+function highlightPart(id) {
+  let el = document.getElementById(id);
+  if (!el) return;
+  const inBody = el.parentElement.classList.contains("content-body");
+  do {
+    el.classList.add("reread");
+    el = el.nextElementSibling;
+  } while (inBody && el && !el.id);
+}
+
+function rereadPart(id) {
+  state.screen = "content";
+  render();
+  const el = document.getElementById(id);
+  el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ block: "start" });
 }
 
 /* Read-only review for an already-mastered topic (no quiz gate) */
@@ -799,6 +856,7 @@ function setAnswer(qIndex, optIndex) {
 function backToContentFromQuiz() {
   state.screen = "content";
   render();
+  window.scrollTo(0, 0);
 }
 
 function submitQuiz() {
@@ -813,10 +871,15 @@ function submitQuiz() {
   state.lastScore = { correct: correctCount, total: quiz.length };
   if (correctCount === quiz.length) {
     state.mastered[state.activeSectionIndex] = true;
+    state.missed = null;
     saveProgress();
+  } else {
+    const parts = quiz.filter((q, i) => answers[i] !== q.correct && q.reread).map(q => q.reread);
+    state.missed = { sectionIndex: state.activeSectionIndex, parts: [...new Set(parts)] };
   }
   state.screen = "results";
   render();
+  window.scrollTo(0, 0);
 }
 
 /* =========================================================================
@@ -830,9 +893,19 @@ function renderResults() {
   const pct = Math.round((correct / total) * 100);
   const passed = correct === total;
 
+  // Answers stay hidden until the student passes, so a retake can't be copied from this screen.
   const reviewHtml = quiz.map((q, qi) => {
     const studentAnswer = answers[qi];
     const isCorrect = studentAnswer === q.correct;
+    if (!passed) {
+      return `
+      <div class="quiz-q">
+        <div class="q-text">${qi + 1}. ${esc(q.q)}</div>
+        <div class="q-result ${isCorrect ? "right" : "missed"}">${isCorrect ? "&#9989; Correct" : "&#10060; Missed"}</div>
+        ${isCorrect ? "" : rereadButtonHtml(sec, q.reread)}
+      </div>
+    `;
+    }
     const optsHtml = q.options.map((opt, oi) => {
       let cls = "opt-label";
       if (oi === q.correct) cls += " correct";
@@ -860,15 +933,16 @@ function renderResults() {
           <div class="score-label">${pct}% correct</div>
           <div class="pass-pill ${passed ? "pass" : "review"}">${passed ? "Topic Mastered!" : "100% required &mdash; review and try again"}</div>
         </div>
-        <p style="margin:0 0 6px;"><strong>${esc(state.studentName)}</strong>, here's a review of every question with the correct answer marked.</p>
+        <p style="margin:0 0 6px;"><strong>${esc(state.studentName)}</strong>, ${passed
+          ? "here's a review of every question with the correct answer marked."
+          : "here's how you did on each question. For each one you missed, reread the part of the material shown, then try the quiz again. You'll see all the correct answers once you pass."}</p>
         ${reviewHtml}
         <div class="btn-row">
           ${passed
             ? (isLastSection
                 ? `<button class="btn-gold" onclick="goToCertificate()">View Certificate</button>`
                 : `<button class="btn-primary" onclick="backToLanding()">Continue to Next Topic &rarr;</button>`)
-            : `<button class="btn-primary" onclick="backToContentFromQuiz()">Review Material Again</button>
-               <button class="btn-secondary" onclick="goToQuiz()">Try Quiz Again</button>`
+            : `<button class="btn-primary" onclick="backToContentFromQuiz()">Reread, Then Try Again</button>`
           }
           <button class="btn-secondary" onclick="backToLanding()">Back to Topics</button>
         </div>
