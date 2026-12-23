@@ -507,7 +507,9 @@ function saveProgress() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       studentName: state.studentName,
       studentId: state.studentId,
-      mastered: state.mastered
+      mastered: state.mastered,
+      completedAt: state.completedAt,
+      completedAtIsEstimate: state.completedAtIsEstimate
     }));
   } catch (e) { /* ignore */ }
 }
@@ -519,6 +521,8 @@ const state = {
   screen: "landing",
   activeSectionIndex: 0,
   mastered: saved ? saved.mastered : SECTIONS.map(() => false),
+  completedAt: saved ? (saved.completedAt || null) : null,
+  completedAtIsEstimate: saved ? !!saved.completedAtIsEstimate : false,
   activeQuiz: null,
   answers: null,
   lastScore: null,
@@ -570,6 +574,16 @@ function rereadButtonHtml(sec, id) {
 
 function isUnlocked(i) { return i === 0 || state.mastered[i - 1]; }
 function allMastered() { return state.mastered.every(m => m); }
+/* Name and ID can't change once the training is finished */
+function identityLocked() { return allMastered() && !!state.studentName.trim() && !!state.studentId.trim(); }
+
+/* Students who finished before finish dates were recorded: the best we can
+   say is that they finished on or before today. */
+if (allMastered() && !state.completedAt) {
+  state.completedAt = new Date().toISOString();
+  state.completedAtIsEstimate = true;
+  saveProgress();
+}
 
 /* =========================================================================
    RENDER: LANDING
@@ -604,6 +618,7 @@ function renderLanding() {
   }).join("");
 
   const finished = allMastered();
+  const locked = identityLocked();
 
   root.innerHTML = `
     <div class="card">
@@ -613,11 +628,21 @@ function renderLanding() {
         <p style="margin:0 0 14px;">You can complete one topic at a time and come back later; your progress is saved on this device. Just return to the same link on the same computer/browser to pick up where you left off.</p>
         ${overallProgressHtml()}
         <label for="studentNameInput">Your full name</label>
-        <input type="text" id="studentNameInput" placeholder="e.g. Jordan Smith" value="${esc(state.studentName)}">
+        <input type="text" id="studentNameInput" placeholder="e.g. Jordan Smith" value="${esc(state.studentName)}" ${locked ? "disabled" : ""}>
         <div class="error-msg" id="nameError">Please enter your name before starting a topic.</div>
         <label for="studentIdInput">Your WCSD Student ID number</label>
-        <input type="text" id="studentIdInput" placeholder="e.g. 123456" inputmode="numeric" value="${esc(state.studentId)}">
+        <input type="text" id="studentIdInput" placeholder="e.g. 123456" inputmode="numeric" value="${esc(state.studentId)}" ${locked ? "disabled" : ""}>
         <div class="error-msg" id="idError">Please enter your student ID number before starting a topic.</div>
+        ${locked ? `
+        <p style="margin:0 0 10px;">Your name and ID are locked because you finished the training. If they are wrong, or you are a different student, start over.</p>
+        <button class="btn-secondary" id="startOverBtn" onclick="showStartOver()">Start Over</button>
+        <div class="callout gold" id="startOverConfirm" style="display:none;">
+          This erases the finished training and certificate on this device, and all five topics must be done again. Save the certificate as a PDF first if it is still needed.
+          <div class="btn-row">
+            <button class="btn-primary" onclick="startOver()">Erase and Start Over</button>
+            <button class="btn-secondary" onclick="render()">Cancel</button>
+          </div>
+        </div>` : ""}
       </div>
     </div>
 
@@ -649,7 +674,25 @@ function renderLanding() {
   });
 }
 
+function showStartOver() {
+  document.getElementById("startOverBtn").style.display = "none";
+  document.getElementById("startOverConfirm").style.display = "block";
+}
+
+function startOver() {
+  state.studentName = "";
+  state.studentId = "";
+  state.mastered = SECTIONS.map(() => false);
+  state.completedAt = null;
+  state.completedAtIsEstimate = false;
+  state.missed = null;
+  saveProgress();
+  render();
+  window.scrollTo(0, 0);
+}
+
 function requireName() {
+  if (state.screen !== "landing") return true; // the name fields are only on the landing page
   const nameInput = document.getElementById("studentNameInput");
   const idInput = document.getElementById("studentIdInput");
   const name = nameInput ? nameInput.value.trim() : state.studentName.trim();
@@ -813,6 +856,7 @@ function renderQuiz() {
   const quiz = state.activeQuiz;
   const answers = state.answers;
   const total = quiz.length;
+  const finishesTraining = state.mastered.every((m, i) => m || i === state.activeSectionIndex) && !allMastered();
 
   const qHtml = quiz.map((q, qi) => {
     const optsHtml = q.options.map((opt, oi) => `
@@ -838,6 +882,11 @@ function renderQuiz() {
         ${stepperHtml("quiz")}
         ${saveNoteHtml()}
         <p style="margin:0 0 0;">You need <strong>100% (${total}/${total})</strong> to master this topic. You can retake the quiz as many times as you need &mdash; questions and answer order are reshuffled each time.</p>
+        ${finishesTraining ? `
+        <div class="callout gold">
+          <span class="co-label">CHECK YOUR NAME</span>
+          Your certificate will say <strong>${esc(state.studentName)}</strong>, Student ID <strong>${esc(state.studentId)}</strong>. These lock when you pass this quiz. To fix them, go back to the topics page first.
+        </div>` : ""}
         ${qHtml}
         <div class="error-msg" id="quizError">Please answer every question before submitting.</div>
         <div class="btn-row">
@@ -872,6 +921,7 @@ function submitQuiz() {
   if (correctCount === quiz.length) {
     state.mastered[state.activeSectionIndex] = true;
     state.missed = null;
+    if (allMastered() && !state.completedAt) state.completedAt = new Date().toISOString();
     saveProgress();
   } else {
     const parts = quiz.filter((q, i) => answers[i] !== q.correct && q.reread).map(q => q.reread);
@@ -955,12 +1005,13 @@ function renderResults() {
    RENDER: CERTIFICATE
    ========================================================================= */
 function goToCertificate() {
+  if (!requireName()) return;
   state.screen = "certificate";
   render();
 }
 
 function renderCertificate() {
-  const dateStr = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const dateStr = new Date(state.completedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   const topicsHtml = SECTIONS.map(sec => `
     <li><span>${esc(sec.name)}</span><span class="cert-check">&#10003; Mastered &mdash; 100%</span></li>
   `).join("");
@@ -984,7 +1035,7 @@ function renderCertificate() {
           <div style="font-size:13px; color:var(--gray); margin-top:2px;">Certificate of Completion</div>
         </div>
         <div class="cert-name">${esc(state.studentName)}</div>
-        <div class="cert-date">Student ID: ${esc(state.studentId)} &middot; Completed ${dateStr}</div>
+        <div class="cert-date">Student ID: ${esc(state.studentId)} &middot; Completed ${state.completedAtIsEstimate ? "on or before " : ""}${dateStr}</div>
         <ul class="cert-topics">${topicsHtml}</ul>
         <div class="callout brown" style="margin-top:18px;">
           <span class="co-label">WCSD REQUIREMENT</span>
